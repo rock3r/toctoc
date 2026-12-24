@@ -51,6 +51,7 @@ final class AppModel {
     @ObservationIgnored private let revealer = PromptRevealer()
     @ObservationIgnored private let finder = RequesterFinder()
     @ObservationIgnored private lazy var banner = BannerController(model: self)
+    @ObservationIgnored private lazy var guide = PermissionGuideController(model: self)
     @ObservationIgnored private var hideTask: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: "dev.sebastiano.toctoc", category: "app")
 
@@ -70,6 +71,22 @@ final class AppModel {
             }
         }
     }
+
+    // MARK: Permissions
+
+    func isAllowed(_ permission: Permission) -> Bool {
+        switch permission {
+        case .log: logProblem != .accessDenied
+        case .control: controlAllowed
+        }
+    }
+
+    func openSettings(for permission: Permission) {
+        permission.openSettings()
+        guide.show(permission)
+    }
+
+    // MARK: Requests
 
     private func handle(_ event: PromptEvent) {
         switch event {

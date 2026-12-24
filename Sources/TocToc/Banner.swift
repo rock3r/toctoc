@@ -114,7 +114,7 @@ struct BannerView: View {
         case .opening:
             ProgressView().controlSize(.small)
         case .blocked(.controlNotAllowed):
-            Button("Allow…") { Permission.control.openSettings() }.buttonStyle(.glassProminent)
+            Button("Allow…") { model.openSettings(for: .control) }.buttonStyle(.glassProminent)
         case .blocked:
             Button("Try again") { model.open(request.id) }.buttonStyle(.glass)
         case .opened, .expired:
