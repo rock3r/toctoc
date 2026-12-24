@@ -197,7 +197,7 @@ final class AppModel {
             testMessage =
                 switch approved {
                 case .success where logProblem == nil && requests.first?.id == latest:
-                    "1Password did not ask, because it remembers an earlier approval."
+                    "Test done: 1Password approved the request, but TocToc saw no waiting request."
                 case .success: "Test done: 1Password approved the request."
                 case .failure(let problem): problem.message
                 }
