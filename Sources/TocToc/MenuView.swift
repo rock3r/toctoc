@@ -9,8 +9,8 @@ struct MenuView: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 14) {
             status
-            if model.logProblem == .accessDenied { PermissionCard(permission: .log) }
-            if !model.controlAllowed { PermissionCard(permission: .control) }
+            if model.logProblem == .accessDenied { PermissionCard(permission: .log, open: openSettings) }
+            if !model.controlAllowed { PermissionCard(permission: .control, open: openSettings) }
             Divider()
             VStack(alignment: .leading, spacing: 8) {
                 setting("Open the 1Password dialog for me", isOn: $model.opensDialog)
@@ -40,6 +40,12 @@ struct MenuView: View {
         }
         .padding(16)
         .frame(width: 360)
+        .background(Color.panel)
+    }
+
+    private func openSettings(for permission: Permission) {
+        model.openSettings(for: permission)
+        dismiss()
     }
 
     private func setting(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
@@ -104,14 +110,15 @@ struct MenuView: View {
 
 private struct PermissionCard: View {
     let permission: Permission
+    let open: (Permission) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(permission.title).font(.subheadline.bold())
-            Text(permission.steps)
+            Text(permission.reason)
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Open Settings…") { permission.openSettings() }.controlSize(.small)
+            Button("Show me how…") { open(permission) }.controlSize(.small)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)

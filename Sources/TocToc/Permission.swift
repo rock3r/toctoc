@@ -15,19 +15,11 @@ enum Permission {
         }
     }
 
-    var steps: String {
+    /// What TocToc does with the permission. The guide beside System Settings shows how to give it.
+    var reason: String {
         switch self {
-        case .log:
-            "In Files & Folders, open TocToc and turn on 1Password. TocToc only reads the 1Password log."
-        case .control:
-            if #available(macOS 27.3, *) {
-                """
-                In System & App Protection Override, click +, add TocToc and click Choose Apps. \
-                Pick only 1Password and set it to Always. TocToc never answers the dialog.
-                """
-            } else {
-                "In Accessibility, turn on TocToc. TocToc never answers the dialog."
-            }
+        case .log: "TocToc only reads the 1Password log."
+        case .control: "TocToc only opens the waiting request. It never answers the dialog."
         }
     }
 

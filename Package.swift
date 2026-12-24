@@ -12,5 +12,6 @@ let package = Package(
         .target(name: "OnePasswordPrompts"),
         .executableTarget(name: "TocToc", dependencies: ["OnePasswordPrompts"]),
         .testTarget(name: "OnePasswordPromptsTests", dependencies: ["OnePasswordPrompts"]),
+        .testTarget(name: "TocTocTests", dependencies: ["TocToc"]),
     ]
 )
