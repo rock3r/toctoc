@@ -192,40 +192,16 @@ final class AppModel {
         testMessage = "A test request starts in 2 seconds…"
         Task {
             try? await Task.sleep(for: .seconds(2))
-            testMessage = await TestRequest.run()
+            let latest = requests.first?.id
+            let approved = await TestRequest.run()
+            testMessage =
+                switch approved {
+                case .success where logProblem == nil && requests.first?.id == latest:
+                    "1Password did not ask, because it remembers an earlier approval."
+                case .success: "Test done: 1Password approved the request."
+                case .failure(let problem): problem.message
+                }
             isTesting = false
         }
-    }
-}
-
-enum TestRequest {
-    @concurrent static func run() async -> String {
-        let socket =
-            OnePassword.currentLogURL.path(percentEncoded: false)
-            .components(separatedBy: "/Library/Application Support/")[0] + "/t/agent.sock"
-        let list = sshAdd(["-L"], socket: socket)
-        guard list.status == 0, let key = list.output.split(separator: "\n").first else {
-            return "The 1Password SSH agent offers no keys."
-        }
-        let file = FileManager.default.temporaryDirectory.appending(path: "toctoc-test.pub")
-        guard (try? Data("\(key)\n".utf8).write(to: file)) != nil else { return "Could not prepare the test." }
-        defer { try? FileManager.default.removeItem(at: file) }
-        return sshAdd(["-T", file.path(percentEncoded: false)], socket: socket).status == 0
-            ? "Test done: 1Password approved the request."
-            : "Test done: the request was refused or it expired."
-    }
-
-    private static func sshAdd(_ arguments: [String], socket: String) -> (status: Int32, output: String) {
-        let process = Process()
-        process.executableURL = URL(filePath: "/usr/bin/ssh-add")
-        process.arguments = arguments
-        process.environment = ["SSH_AUTH_SOCK": socket]
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = FileHandle.nullDevice
-        guard (try? process.run()) != nil else { return (-1, "") }
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return (process.terminationStatus, String(decoding: data, as: UTF8.self))
     }
 }

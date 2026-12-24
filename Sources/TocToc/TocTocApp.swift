@@ -1,7 +1,16 @@
-import OnePasswordPrompts
 import SwiftUI
 
 @main
+enum Launcher {
+    @MainActor static func main() {
+        if let output = TestRequest.outputForThisProcess {
+            TestRequest.runAndExit(writingTo: output)
+        } else {
+            TocTocApp.main()
+        }
+    }
+}
+
 struct TocTocApp: App {
     @State private var model: AppModel
 
@@ -15,23 +24,14 @@ struct TocTocApp: App {
         MenuBarExtra {
             MenuView().environment(model)
         } label: {
-            Image(systemName: symbol.rawValue)
+            Image(nsImage: icon.image).accessibilityLabel("TocToc")
             if model.activeCount > 0 { Text("\(model.activeCount)") }
         }
         .menuBarExtraStyle(.window)
     }
 
-    private var symbol: MenuBarSymbol {
+    private var icon: MenuBarIcon {
         if model.logProblem != nil || !model.controlAllowed { return .needsAttention }
-        if model.isPaused { return .paused }
-        return model.activeCount > 0 ? .waiting : .idle
+        return model.isPaused ? .paused : .normal
     }
-}
-
-/// macOS shows nothing at all for a symbol name that does not exist, so a test checks each name.
-enum MenuBarSymbol: String, CaseIterable {
-    case idle = "bell"
-    case waiting = "bell.and.waves.left.and.right.fill"
-    case paused = "bell.slash"
-    case needsAttention = "exclamationmark.lock"
 }
