@@ -15,15 +15,23 @@ struct TocTocApp: App {
         MenuBarExtra {
             MenuView().environment(model)
         } label: {
-            Image(systemName: symbol)
+            Image(systemName: symbol.rawValue)
             if model.activeCount > 0 { Text("\(model.activeCount)") }
         }
         .menuBarExtraStyle(.window)
     }
 
-    private var symbol: String {
-        if model.logProblem != nil || !model.controlAllowed { return "exclamationmark.lock" }
-        if model.isPaused { return "bell.slash" }
-        return model.activeCount > 0 ? "bell.and.waves.left.and.right.fill" : "bell.badge.shield.half.filled"
+    private var symbol: MenuBarSymbol {
+        if model.logProblem != nil || !model.controlAllowed { return .needsAttention }
+        if model.isPaused { return .paused }
+        return model.activeCount > 0 ? .waiting : .idle
     }
+}
+
+/// macOS shows nothing at all for a symbol name that does not exist, so a test checks each name.
+enum MenuBarSymbol: String, CaseIterable {
+    case idle = "bell"
+    case waiting = "bell.and.waves.left.and.right.fill"
+    case paused = "bell.slash"
+    case needsAttention = "exclamationmark.lock"
 }
