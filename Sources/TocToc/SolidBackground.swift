@@ -6,7 +6,8 @@ extension View {
     /// Glass alone takes its color from the windows behind it, so small gray text becomes hard to read.
     func solidGlass(cornerRadius: CGFloat) -> some View {
         background(Color.panel, in: .rect(cornerRadius: cornerRadius))
-            .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+            // Behind the content, not on it. Glass makes the gray text on top of it lighter.
+            .background { Color.clear.glassEffect(.regular, in: .rect(cornerRadius: cornerRadius)) }
     }
 }
 

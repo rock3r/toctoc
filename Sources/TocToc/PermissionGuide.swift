@@ -123,7 +123,7 @@ struct PermissionGuideCard: View {
     let close: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 22) {
             HStack {
                 Text(isAllowed ? "All set" : permission.title).font(.headline)
                 Spacer()
@@ -139,8 +139,8 @@ struct PermissionGuideCard: View {
                 steps
             }
         }
-        .padding(16)
-        .frame(width: 300)
+        .padding(20)
+        .frame(width: 320)
         .solidGlass(cornerRadius: 22)
         .padding(12)
     }
@@ -187,9 +187,8 @@ private struct GuideStep<Sample: View>: View {
             Text("\(number)")
                 .font(.caption.bold())
                 .frame(width: 20, height: 20)
-                // Text on the plain accent color is hard to read when that color is light.
-                .background(.tint.opacity(0.3), in: .circle)
-            VStack(alignment: .leading, spacing: 6) {
+                .background(.quaternary, in: .circle)
+            VStack(alignment: .leading, spacing: 8) {
                 Text(title).font(.callout.weight(.medium))
                 sample
                 if let hint { Text(hint).font(.caption).foregroundStyle(.secondary) }
@@ -309,14 +308,13 @@ private struct AlwaysRow: View {
     }
 }
 
-/// The look of a control in System Settings. It takes no clicks, but VoiceOver reads its label,
-/// because the label tells which control to use.
+/// The look of a control in System Settings. Only the part to click has the accent color.
+/// It takes no clicks, but VoiceOver reads its label, because the label tells which control to use.
 private struct SampleControl: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(8)
-            .background(.background, in: .rect(cornerRadius: 10))
-            .overlay { RoundedRectangle(cornerRadius: 10).stroke(.tint, lineWidth: 2) }
+            .background(.quinary, in: .rect(cornerRadius: 10))
             .allowsHitTesting(false)
             .accessibilityElement(children: .combine)
     }

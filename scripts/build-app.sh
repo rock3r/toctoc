@@ -31,6 +31,8 @@ cp LICENSE "$app/Contents/Resources/LICENSE"
 cp Support/Info.plist "$app/Contents/Info.plist"
 plutil -replace CFBundleShortVersionString -string "$bundle_version" "$app/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$bundle_version" "$app/Contents/Info.plist"
+# The menu shows this one, so that a pre-release is not mistaken for the release.
+plutil -replace TocTocVersion -string "$version" "$app/Contents/Info.plist"
 
 # The icon needs actool from Xcode 26 or later. It writes Assets.car and AppIcon.icns.
 icon_info="$(mktemp)"
