@@ -157,12 +157,13 @@ struct PermissionGuideCard: View {
             GuideStep(number: 3, title: "Click Done")
         case .control:
             if #available(macOS 27.3, *) {
-                GuideStep(number: 1, title: "Click + below the list", hint: "Then choose TocToc.") {
-                    AddRow()
+                GuideStep(number: 1, title: "Click + below the list") { AddRow() }
+                GuideStep(number: 2, title: "Choose TocToc", hint: "Not there? Click Choose App… and find it.") {
+                    RecentlyRequestedMenu()
                 }
-                GuideStep(number: 2, title: "Click Choose Apps", hint: "Pick only 1Password.")
-                GuideStep(number: 3, title: "Set 1Password to Always") { AlwaysRow() }
-                GuideStep(number: 4, title: "Click Done")
+                GuideStep(number: 3, title: "Click Choose Apps", hint: "Pick only 1Password.")
+                GuideStep(number: 4, title: "Set 1Password to Always") { AlwaysRow() }
+                GuideStep(number: 5, title: "Click Done")
             } else {
                 GuideStep(number: 1, title: "Turn on this switch") { SwitchRow(title: "TocToc") }
             }
@@ -258,6 +259,22 @@ private struct AddRow: View {
                 .overlay { RoundedRectangle(cornerRadius: 6).stroke(.tint, lineWidth: 2) }
             Image(systemName: "minus").foregroundStyle(.tertiary)
             Spacer()
+        }
+        .modifier(SampleControl())
+    }
+}
+
+/// The menu of the + button. TocToc is in it because it asked for the permission.
+private struct RecentlyRequestedMenu: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Recently Requested").font(.caption.bold()).foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 20, height: 20)
+                Text(verbatim: "TocToc.app").font(.callout)
+                Spacer(minLength: 0)
+                Image(systemName: "cursorarrow.click").foregroundStyle(.tint)
+            }
         }
         .modifier(SampleControl())
     }
