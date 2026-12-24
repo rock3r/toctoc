@@ -8,6 +8,7 @@ TocToc is a macOS menu bar app. It tells the user when 1Password waits for an SS
 | --- | --- |
 | `Sources/OnePasswordPrompts` | Library with no user interface and no dependencies. Other apps can use it. |
 | `Sources/TocToc` | The app: menu, banner, settings. A thin layer on top of the library. |
+| `Support` | `Info.plist` and the app icon. Edit `AppIcon.icon` with Icon Composer. |
 | `scripts` | Checks, app build, notarization. |
 | `docs/RELEASING.md` | How to sign and release. |
 

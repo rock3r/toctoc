@@ -32,6 +32,25 @@ cp Support/Info.plist "$app/Contents/Info.plist"
 plutil -replace CFBundleShortVersionString -string "$bundle_version" "$app/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$bundle_version" "$app/Contents/Info.plist"
 
+# The icon needs actool from Xcode 26 or later. It writes Assets.car and AppIcon.icns.
+icon_info="$(mktemp)"
+trap 'rm -f "$icon_info"' EXIT
+xcrun actool Support/AppIcon.icon \
+  --compile "$app/Contents/Resources" \
+  --app-icon AppIcon \
+  --platform macosx \
+  --target-device mac \
+  --minimum-deployment-target 26.0 \
+  --output-partial-info-plist "$icon_info" \
+  --output-format human-readable-text \
+  --warnings --errors
+# actool can succeed and write no icon, so check the result.
+if [[ ! -s "$app/Contents/Resources/Assets.car" ]] ||
+  [[ "$(plutil -extract CFBundleIconName raw "$icon_info")" != AppIcon ]]; then
+  echo "actool did not compile Support/AppIcon.icon" >&2
+  exit 1
+fi
+
 sign=(--force --options runtime --sign "$identity")
 if [[ "$identity" != "-" ]]; then
   sign+=(--timestamp)
