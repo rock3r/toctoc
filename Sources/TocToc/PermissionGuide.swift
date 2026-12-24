@@ -187,8 +187,7 @@ private struct GuideStep<Sample: View>: View {
             Text("\(number)")
                 .font(.caption.bold())
                 .frame(width: 20, height: 20)
-                // Text on the plain accent color is hard to read when that color is light.
-                .background(.tint.opacity(0.3), in: .circle)
+                .background(.quaternary, in: .circle)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.callout.weight(.medium))
                 sample
@@ -309,14 +308,13 @@ private struct AlwaysRow: View {
     }
 }
 
-/// The look of a control in System Settings. It takes no clicks, but VoiceOver reads its label,
-/// because the label tells which control to use.
+/// The look of a control in System Settings. Only the part to click has the accent color.
+/// It takes no clicks, but VoiceOver reads its label, because the label tells which control to use.
 private struct SampleControl: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(8)
-            .background(.background, in: .rect(cornerRadius: 10))
-            .overlay { RoundedRectangle(cornerRadius: 10).stroke(.tint, lineWidth: 2) }
+            .background(.quinary, in: .rect(cornerRadius: 10))
             .allowsHitTesting(false)
             .accessibilityElement(children: .combine)
     }

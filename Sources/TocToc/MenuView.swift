@@ -34,14 +34,20 @@ struct MenuView: View {
                 Button("Quit") { NSApp.terminate(nil) }
             }
             .controlSize(.small)
-            if let message = model.testMessage {
-                Text(message).font(.caption).foregroundStyle(.secondary)
+            HStack(alignment: .firstTextBaseline) {
+                if let message = model.testMessage { Text(message) }
+                Spacer()
+                Text(verbatim: "TocToc \(Self.version)").textSelection(.enabled)
             }
+            .font(.caption)
+            .foregroundStyle(.secondary)
         }
         .padding(16)
         .frame(width: 360)
         .background(Color.panel)
     }
+
+    private static let version = Bundle.main.object(forInfoDictionaryKey: "TocTocVersion") as? String ?? "dev"
 
     private func openSettings(for permission: Permission) {
         model.openSettings(for: permission)
