@@ -123,7 +123,7 @@ struct PermissionGuideCard: View {
     let close: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 22) {
             HStack {
                 Text(isAllowed ? "All set" : permission.title).font(.headline)
                 Spacer()
@@ -139,8 +139,8 @@ struct PermissionGuideCard: View {
                 steps
             }
         }
-        .padding(16)
-        .frame(width: 300)
+        .padding(20)
+        .frame(width: 320)
         .solidGlass(cornerRadius: 22)
         .padding(12)
     }
@@ -188,7 +188,7 @@ private struct GuideStep<Sample: View>: View {
                 .font(.caption.bold())
                 .frame(width: 20, height: 20)
                 .background(.quaternary, in: .circle)
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(title).font(.callout.weight(.medium))
                 sample
                 if let hint { Text(hint).font(.caption).foregroundStyle(.secondary) }
