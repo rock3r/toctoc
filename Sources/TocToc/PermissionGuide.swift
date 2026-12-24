@@ -216,7 +216,7 @@ private struct AppRow: View {
                 Text(detail).font(.caption2).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
-            Image(systemName: "cursorarrow.click.2").foregroundStyle(.tint)
+            Image(systemName: "cursorarrow.click.2").foregroundStyle(.tint).accessibilityHidden(true)
         }
         .modifier(SampleControl())
     }
@@ -268,8 +268,11 @@ private struct AddRow: View {
                 Image(systemName: "minus").foregroundStyle(.tertiary)
                 Spacer()
             }
+            .accessibilityHidden(true)
         }
         .modifier(SampleControl())
+        // The title of the step already says "+".
+        .accessibilityHidden(!emptyList)
     }
 }
 
@@ -282,7 +285,7 @@ private struct RecentlyRequestedMenu: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 20, height: 20)
                 Text(verbatim: "TocToc.app").font(.callout)
                 Spacer(minLength: 0)
-                Image(systemName: "cursorarrow.click").foregroundStyle(.tint)
+                Image(systemName: "cursorarrow.click").foregroundStyle(.tint).accessibilityHidden(true)
             }
         }
         .modifier(SampleControl())
@@ -300,12 +303,14 @@ private struct AlwaysRow: View {
             Spacer(minLength: 0)
             Text("Always").font(.callout)
             Image(systemName: "chevron.up.chevron.down").font(.caption.bold()).foregroundStyle(.tint)
+                .accessibilityHidden(true)
         }
         .modifier(SampleControl())
     }
 }
 
-/// The look of a control in System Settings. It is a picture, so it takes no clicks.
+/// The look of a control in System Settings. It takes no clicks, but VoiceOver reads its label,
+/// because the label tells which control to use.
 private struct SampleControl: ViewModifier {
     func body(content: Content) -> some View {
         content
@@ -313,6 +318,6 @@ private struct SampleControl: ViewModifier {
             .background(.background, in: .rect(cornerRadius: 10))
             .overlay { RoundedRectangle(cornerRadius: 10).stroke(.tint, lineWidth: 2) }
             .allowsHitTesting(false)
-            .accessibilityHidden(true)
+            .accessibilityElement(children: .combine)
     }
 }
