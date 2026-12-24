@@ -16,7 +16,7 @@ It needs macOS 26 or later and 1Password 8.
 
 | Permission | Why | Where, in System Settings > Privacy & Security |
 | --- | --- | --- |
-| Read 1Password data | To see in the 1Password log that a request waits. Without it, TocToc does nothing. | Files & Folders > TocToc > 1Password |
+| Read 1Password data | To see in the 1Password log that a request waits. Without it, TocToc does nothing. | Files & Folders > TocToc > Data shared by 1Password Updater and affiliated apps |
 | Control 1Password | To open the dialog for you. Without it, you still get the alert. | See below |
 
 On macOS 27.3 or later, the second permission is in **System & App Protection Override**. Click **+**, add TocToc, and click **Choose Apps**. Pick only 1Password and set it to **Always**. TocToc does not need the full override.
