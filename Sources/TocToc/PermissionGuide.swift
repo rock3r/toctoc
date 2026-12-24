@@ -161,9 +161,13 @@ struct PermissionGuideCard: View {
                 GuideStep(number: 2, title: "Choose TocToc", hint: "Not there? Click Choose App… and find it.") {
                     RecentlyRequestedMenu()
                 }
-                GuideStep(number: 3, title: "Click Choose Apps", hint: "Pick only 1Password.")
-                GuideStep(number: 4, title: "Set 1Password to Always") { AlwaysRow() }
-                GuideStep(number: 5, title: "Click Done")
+                GuideStep(
+                    number: 3, title: "Click Choose Apps",
+                    hint: "Not Override System Protections. TocToc does not need it.")
+                GuideStep(number: 4, title: "Click + below No Items") { AddRow(emptyList: true) }
+                GuideStep(number: 5, title: "Choose 1Password", hint: "It is in the Applications folder.")
+                GuideStep(number: 6, title: "Set 1Password to Always") { AlwaysRow() }
+                GuideStep(number: 7, title: "Click Done")
             } else {
                 GuideStep(number: 1, title: "Turn on this switch") { SwitchRow(title: "TocToc") }
             }
@@ -251,14 +255,19 @@ private struct SwitchRow: View {
 }
 
 private struct AddRow: View {
+    var emptyList = false
+
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "plus")
-                .foregroundStyle(.tint)
-                .frame(width: 22, height: 22)
-                .overlay { RoundedRectangle(cornerRadius: 6).stroke(.tint, lineWidth: 2) }
-            Image(systemName: "minus").foregroundStyle(.tertiary)
-            Spacer()
+        VStack(spacing: 6) {
+            if emptyList { Text("No Items").font(.callout).foregroundStyle(.secondary) }
+            HStack(spacing: 10) {
+                Image(systemName: "plus")
+                    .foregroundStyle(.tint)
+                    .frame(width: 22, height: 22)
+                    .overlay { RoundedRectangle(cornerRadius: 6).stroke(.tint, lineWidth: 2) }
+                Image(systemName: "minus").foregroundStyle(.tertiary)
+                Spacer()
+            }
         }
         .modifier(SampleControl())
     }
