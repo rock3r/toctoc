@@ -1,0 +1,8 @@
+.build/
+build/
+.swiftpm/
+.plans/
+.DS_Store
+*.xcodeproj
+.claude/.cc-writes/
+.claude/settings.local.json
