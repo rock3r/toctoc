@@ -4,6 +4,11 @@ TocToc tells you when 1Password waits for you to approve an SSH request, and ope
 
 1Password hides its dialog when the request comes from a background app. It only adds a dot to its menu bar icon. After 60 seconds it refuses the request.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/50cf53bc-fcff-4dc3-9d90-456e3ea1ec94.webp">
+  <img src="https://static.sebastiano.dev/public/19a4aada-a348-48af-8d7b-fd15b2670af1.webp" width="600" alt="The TocToc alert. It says: Check the 1Password dialog. Below, it says that git asked, from Terminal, in the folder ~/src/website.">
+</picture>
+
 TocToc never approves or refuses a request. You always answer in the 1Password dialog.
 
 It needs macOS 26 or later and 1Password 8.
@@ -22,6 +27,22 @@ It needs macOS 26 or later and 1Password 8.
 On macOS 27.3 or later, the second permission is in **System & App Protection Override**. Click **+**, choose TocToc, and click **Choose Apps**. In the empty list that opens, click **+** again, choose 1Password, and set it to **Always**. TocToc does not need the full override.
 
 On older versions, it is in **Accessibility**.
+
+TocToc shows these steps beside System Settings:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/73ca3b16-d0ff-42e3-a2bb-e786e7f4bfad.webp">
+  <img src="https://static.sebastiano.dev/public/1dfaf99f-7d05-4f13-8af6-250ecddb185a.webp" width="380" alt="The TocToc guide for the second permission, with seven numbered steps.">
+</picture>
+
+## The menu
+
+Click the lion in the menu bar to see the last requests and to change the settings. A **!** on the lion means that a permission is missing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/6c9607e0-9381-40e9-9608-87675a0cfe46.webp">
+  <img src="https://static.sebastiano.dev/public/a2bc8a93-e921-4f55-8b37-b926022aff75.webp" width="448" alt="The TocToc menu, with three settings, the last requests, a button for a test request, and the version.">
+</picture>
 
 ## How it works
 
