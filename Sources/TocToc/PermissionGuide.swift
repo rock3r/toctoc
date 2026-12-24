@@ -141,7 +141,7 @@ struct PermissionGuideCard: View {
         }
         .padding(16)
         .frame(width: 300)
-        .glassEffect(.regular, in: .rect(cornerRadius: 22))
+        .solidGlass(cornerRadius: 22)
         .padding(12)
     }
 

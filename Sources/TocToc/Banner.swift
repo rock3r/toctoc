@@ -71,7 +71,7 @@ struct BannerView: View {
                 .padding(.trailing, 18)
                 .padding(.vertical, 14)
                 .frame(width: 440)
-                .glassEffect(.regular, in: .rect(cornerRadius: 26))
+                .solidGlass(cornerRadius: 26)
                 .overlay(alignment: .topLeading) {
                     Button("Dismiss", systemImage: "xmark.circle.fill") { model.dismiss() }
                         .labelStyle(.iconOnly)

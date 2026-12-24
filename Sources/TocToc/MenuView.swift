@@ -40,6 +40,7 @@ struct MenuView: View {
         }
         .padding(16)
         .frame(width: 360)
+        .background(Color.panel)
     }
 
     private func openSettings(for permission: Permission) {
