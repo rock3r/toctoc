@@ -132,7 +132,7 @@ The menu shows up to five requests. TocToc forgets them when you quit.
 | macOS does not let TocToc read the 1Password log. | [Give the first permission](#see-waiting-requests). |
 | macOS does not let TocToc open the dialog. | Click **Allow…** in the alert and [give the second permission](#open-the-dialog). For the current request, click the 1Password icon in the menu bar. |
 | The 1Password log does not exist. | Install 1Password 8 and open it. |
-| 1Password has no menu bar icon. | Turn on **Keep 1Password in the menu bar** in the 1Password settings. |
+| 1Password has no menu bar icon. | In 1Password, open **Settings > General** and turn on **Keep 1Password in the menu bar**. |
 | The 1Password menu has no waiting request. | You may have answered it already. If not, click **Try again**. |
 | 1Password is not running. | Open 1Password. |
 | The running app is not signed by 1Password. | TocToc did not touch the app. Install 1Password again from its official website. |
