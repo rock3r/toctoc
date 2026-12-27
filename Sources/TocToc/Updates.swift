@@ -30,7 +30,10 @@ final class Updates {
         didSet { updater.checksByItself = checksByItself }
     }
     var installsByItself: Bool {
-        didSet { updater.installsByItself = installsByItself }
+        didSet {
+            updater.installsByItself = installsByItself
+            installWhenIdle()
+        }
     }
 
     /// An update opens TocToc again, which must not hide a request or end a pause.
@@ -39,6 +42,7 @@ final class Updates {
     @ObservationIgnored private let updater: any Updater
     @ObservationIgnored private let retryInterval: Duration
     @ObservationIgnored private var install: (() -> Void)?
+    @ObservationIgnored private var installTask: Task<Void, Never>?
 
     init(updater: any Updater, retryInterval: Duration = .seconds(30)) {
         self.updater = updater
@@ -60,14 +64,21 @@ final class Updates {
         case .ready(let version, let install):
             waiting = version
             self.install = install
-            Task { await installWhenIdle() }
+            installWhenIdle()
         }
     }
 
-    private func installWhenIdle() async {
-        while isBusy() { try? await Task.sleep(for: retryInterval) }
-        // The user can change the setting during the wait. The menu then still offers the update.
-        if installsByItself { install?() }
+    /// Starts again each time the setting changes, so there is never more than one wait. When the
+    /// setting is off, the menu still offers the update.
+    private func installWhenIdle() {
+        installTask?.cancel()
+        guard installsByItself, let install else { return }
+        installTask = Task {
+            while !Task.isCancelled {
+                if !isBusy() { return install() }
+                try? await Task.sleep(for: retryInterval)
+            }
+        }
     }
 
     /// Only a build with the public key can tell a real update from a forged one. A development

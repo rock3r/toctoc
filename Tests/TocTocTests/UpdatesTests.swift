@@ -48,21 +48,29 @@ import Testing
     @Test func turningTheSettingOffStopsAWaitingInstall() async throws {
         updater.installsByItself = true
         let updates = Updates(updater: updater, retryInterval: .milliseconds(1))
-        var busy = true
-        var idleChecks = 0
         var installs = 0
-        updates.isBusy = {
-            if !busy { idleChecks += 1 }
-            return busy
-        }
         updater.onEvent(.ready(version: "1.2.0") { installs += 1 })
         updates.installsByItself = false
-        busy = false
-        while idleChecks == 0 { try await Task.sleep(for: .milliseconds(1)) }
+        try await Task.sleep(for: .milliseconds(50))
         #expect(installs == 0)
         #expect(updates.waiting == "1.2.0")
         updates.check()
         #expect(installs == 1 && updater.checks == 0)
+    }
+
+    @Test func turningTheSettingOnAgainInstallsOnce() async throws {
+        updater.installsByItself = true
+        let updates = Updates(updater: updater, retryInterval: .milliseconds(1))
+        var busy = true
+        var installs = 0
+        updates.isBusy = { busy }
+        updater.onEvent(.ready(version: "1.2.0") { installs += 1 })
+        try await Task.sleep(for: .milliseconds(10))
+        updates.installsByItself = false
+        updates.installsByItself = true
+        busy = false
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(installs == 1)
     }
 
     @Test(
