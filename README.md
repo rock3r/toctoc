@@ -24,7 +24,7 @@ The [user guide](docs/USER_GUIDE.md#give-the-permissions) shows each step of the
 
 ## Use
 
-TocToc works on its own after the setup. Click the lion to see the last requests, change the settings, or pause the alerts.
+TocToc works on its own after the setup, and tells you when there is a new version. Click the lion to see the last requests, change the settings, or pause the alerts.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/c9fdeeab-cba2-4c69-9c89-f0a94225fa61.webp">
@@ -40,7 +40,9 @@ The [user guide](docs/USER_GUIDE.md) explains the alerts, the settings, and what
 | Read 1Password data | It reads the 1Password log, to see that a request waits. |
 | Control 1Password | It opens the waiting request from the 1Password menu. |
 
-TocToc has no network code. It does not read your passwords or your private keys.
+TocToc does not read your passwords or your private keys.
+
+TocToc uses the network only for updates. It contacts GitHub to look for a new version and to download it. You can turn off the automatic checks in the menu.
 
 ## Contribute
 

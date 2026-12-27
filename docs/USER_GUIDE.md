@@ -102,6 +102,9 @@ Click the lion in the menu bar.
 | **Open the 1Password dialog for me** | Opens the dialog when a request arrives. Turn it off to get only the alert. |
 | **Play a sound** | Plays a sound with each alert. |
 | **Open TocToc at login** | Starts TocToc when you log in to your Mac. |
+| **Check for updates automatically** | Looks for a new version of TocToc once a day. |
+| **Install updates automatically** | Installs a new version without a question. It is off at the start. |
+| **Check for updates** | Looks for a new version now. |
 | **Send a test request** | Asks 1Password for a real approval, to check the setup. |
 | **Pause for 1 hour** | Stops the alerts, the sound, and the opening of the dialog. New requests still appear in the list. Click **Resume** to stop the pause. |
 
@@ -144,6 +147,12 @@ The menu shows up to five requests. TocToc forgets them when you quit.
 
 ## Update or remove TocToc
 
-TocToc does not update itself. To update, quit it, download the [latest release](https://github.com/rock3r/toctoc/releases/latest), and replace the app in your Applications folder.
+TocToc 0.1.1 and older cannot update themselves. Quit the app, download the [latest release](https://github.com/rock3r/toctoc/releases/latest), and replace the app in your Applications folder. You do this only once.
+
+Newer versions look for updates once a day. When there is a new version, the menu shows it. Click **Update…** to install it.
+
+To get new versions without a click, turn on **Install updates automatically**. TocToc then closes and opens again by itself. It waits until no request is active and the alerts are not paused.
+
+TocToc installs only updates that are signed with its own key. To stop all automatic contact with GitHub, turn off **Check for updates automatically**.
 
 To remove it, turn off **Open TocToc at login**, click **Quit**, and move the app to the Trash. Then remove TocToc from the two pages in System Settings.

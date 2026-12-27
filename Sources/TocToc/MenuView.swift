@@ -11,11 +11,18 @@ struct MenuView: View {
             status
             if model.logProblem == .accessDenied { PermissionCard(permission: .log, open: openSettings) }
             if !model.controlAllowed { PermissionCard(permission: .control, open: openSettings) }
+            if let updates = model.updates, let version = updates.waiting {
+                UpdateCard(version: version) {
+                    updates.check()
+                    dismiss()
+                }
+            }
             Divider()
             VStack(alignment: .leading, spacing: 8) {
                 setting("Open the 1Password dialog for me", isOn: $model.opensDialog)
                 setting("Play a sound", isOn: $model.playsSound)
                 setting("Open TocToc at login", isOn: $model.opensAtLogin)
+                if let updates = model.updates { updateSettings(updates) }
             }
             .toggleStyle(.switch)
             .controlSize(.small)
@@ -37,6 +44,14 @@ struct MenuView: View {
             HStack(alignment: .firstTextBaseline) {
                 if let message = model.testMessage { Text(message) }
                 Spacer()
+                if let updates = model.updates {
+                    Button("Check for updates") {
+                        updates.check()
+                        dismiss()
+                    }
+                    .buttonStyle(.link)
+                    .fixedSize()
+                }
                 Text(verbatim: "TocToc \(Self.version)").textSelection(.enabled)
             }
             .font(.caption)
@@ -56,6 +71,13 @@ struct MenuView: View {
 
     private func setting(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) { Text(title).frame(maxWidth: .infinity, alignment: .leading) }
+    }
+
+    @ViewBuilder private func updateSettings(_ updates: Updates) -> some View {
+        @Bindable var updates = updates
+        setting("Check for updates automatically", isOn: $updates.checksByItself)
+        setting("Install updates automatically", isOn: $updates.installsByItself)
+            .disabled(!updates.checksByItself)
     }
 
     private var status: some View {
@@ -111,6 +133,21 @@ struct MenuView: View {
         case .opened: "Dialog opened"
         default: request.isActive ? "Waiting" : "Result unknown"
         }
+    }
+}
+
+private struct UpdateCard: View {
+    let version: String
+    let install: () -> Void
+
+    var body: some View {
+        HStack {
+            Text("TocToc \(version) is available").font(.subheadline.bold())
+            Spacer()
+            Button("Update…", action: install).controlSize(.small)
+        }
+        .padding(12)
+        .background(.tint.opacity(0.12), in: .rect(cornerRadius: 12))
     }
 }
 

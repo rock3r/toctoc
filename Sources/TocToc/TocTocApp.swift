@@ -3,7 +3,10 @@ import SwiftUI
 @main
 enum Launcher {
     @MainActor static func main() {
-        if let output = TestRequest.outputForThisProcess {
+        if CommandLine.arguments.contains("--version") {
+            // The build script uses this to check that the app can load Sparkle.
+            print(Bundle.main.object(forInfoDictionaryKey: "TocTocVersion") as? String ?? "dev")
+        } else if let output = TestRequest.outputForThisProcess {
             TestRequest.runAndExit(writingTo: output)
         } else {
             TocTocApp.main()

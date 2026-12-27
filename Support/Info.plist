@@ -13,6 +13,17 @@
     <key>CFBundleVersion</key><string>0.0.0</string>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>LSUIElement</key><true/>
+    <!-- Updates. Sparkle reads the list of versions from the newest GitHub release. The list and
+         every update must be signed with TocToc's own key. See docs/RELEASING.md. -->
+    <key>SUFeedURL</key><string>https://github.com/rock3r/toctoc/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>bwLYWo6GD8hmUQt6Jg2vUICxBvzHHownl9OA2IpKEg0=</string>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SURequireSignedFeed</key><true/>
+    <key>SURequireFeedBundleIdentifier</key><true/>
+    <key>SUAllowsPackageUpdates</key><false/>
+    <!-- Both are settings in the menu. These are the values at the start. -->
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>SUAutomaticallyUpdate</key><false/>
     <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Sebastiano Poggi. Apache License 2.0.</string>
 </dict>
 </plist>

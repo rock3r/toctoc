@@ -13,9 +13,12 @@ The [release workflow](../.github/workflows/release.yml) does this:
 2. It checks that the commit is on `main`.
 3. It builds the app for Apple silicon and Intel, signs it with the Developer ID certificate, notarizes it and staples the ticket.
 4. It unpacks the final zip and checks the signature, the ticket and Gatekeeper.
-5. It attaches `TocToc-<version>.zip` and `checksums.txt` to a draft release.
+5. It writes `appcast.xml`, the signed list of updates.
+6. It attaches `TocToc-<version>.zip`, `checksums.txt` and `appcast.xml` to a draft release.
 
-A tag such as `v0.2.0-rc.1` makes a pre-release. macOS accepts only numbers as an app version, so that app shows `0.2.0`.
+Installed copies find the update when you publish the draft as the latest release. **The latest release must always have `appcast.xml`.** Without it, no copy of TocToc finds updates.
+
+A tag such as `v0.2.0-rc.1` makes a pre-release. macOS accepts only numbers as an app version, so that app shows `0.2.0`. Sparkle compares these numbers too, so a copy of `0.2.0-rc.1` does not update to `0.2.0`. Install the final version by hand on a Mac that has the pre-release.
 
 ## Check signing before a tag
 
@@ -23,7 +26,7 @@ Run the **Notarize macOS app** workflow from the Actions tab. It uses the same s
 
 ## Secrets
 
-The repository needs these seven secrets. They have the same names and content as in the Spectre repository. GitHub does not show the value of a secret, so take the values from where you keep them.
+The repository needs these eight secrets. The seven `APPLE_` secrets have the same names and content as in the Spectre repository. GitHub does not show the value of a secret, so take the values from where you keep them.
 
 | Secret | Content |
 | --- | --- |
@@ -34,8 +37,11 @@ The repository needs these seven secrets. They have the same names and content a
 | `APPLE_NOTARY_API_KEY` | App Store Connect API key, as base64 of the `.p8` file. |
 | `APPLE_NOTARY_API_KEY_ID` | ID of that key. |
 | `APPLE_NOTARY_API_ISSUER` | Issuer ID of that key. |
+| `TOCTOC_UPDATE_PRIVATE_KEY` | Private key for updates, from the 1Password item "TocToc Sparkle update key". |
 
 Pull requests never get these secrets.
+
+Do not replace the key for updates. Installed copies accept only updates that are signed with it. The public half is `SUPublicEDKey` in `Support/Info.plist`.
 
 ## Sign on your own Mac
 
