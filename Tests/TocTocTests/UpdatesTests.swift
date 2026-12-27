@@ -73,6 +73,32 @@ import Testing
         #expect(installs == 1)
     }
 
+    @Test func aFailedInstallLetsTheUserCheckAgain() async throws {
+        updater.installsByItself = true
+        let updates = Updates(updater: updater, retryInterval: .milliseconds(1))
+        var busy = true
+        var installs = 0
+        updates.isBusy = { busy }
+        updater.onEvent(.ready(version: "1.2.0") { installs += 1 })
+        updater.onEvent(.ended)
+        busy = false
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(updates.waiting == nil)
+        updates.check()
+        #expect(installs == 0 && updater.checks == 1)
+    }
+
+    @Test func aSettingChangedInTheUpdaterWindowReachesTheMenu() async {
+        let updates = Updates(updater: updater)
+        updater.checksByItself = false
+        updater.installsByItself = true
+        updater.onEvent(.settingsChanged)
+        #expect(!updates.checksByItself && updates.installsByItself)
+        await withCheckedContinuation { done in
+            updater.onEvent(.ready(version: "1.2.0") { done.resume() })
+        }
+    }
+
     @Test(
         arguments: [
             (nil, "1.0.0", false), ("", "1.0.0", false), ("key", nil, false),

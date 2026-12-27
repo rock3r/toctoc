@@ -18,6 +18,10 @@ enum UpdateEvent {
     case seen
     /// Downloaded because the user lets TocToc install updates by itself. `install` opens TocToc again.
     case ready(version: String, install: () -> Void)
+    /// The update cycle is over, so nothing waits any more. An `install` from before does nothing now.
+    case ended
+    /// The user changed a setting in the window of the updater.
+    case settingsChanged
 }
 
 /// What the menu shows about new versions of TocToc.
@@ -27,11 +31,13 @@ final class Updates {
     private(set) var waiting: String?
 
     var checksByItself: Bool {
-        didSet { updater.checksByItself = checksByItself }
+        didSet {
+            if updater.checksByItself != checksByItself { updater.checksByItself = checksByItself }
+        }
     }
     var installsByItself: Bool {
         didSet {
-            updater.installsByItself = installsByItself
+            if updater.installsByItself != installsByItself { updater.installsByItself = installsByItself }
             installWhenIdle()
         }
     }
@@ -65,6 +71,13 @@ final class Updates {
             waiting = version
             self.install = install
             installWhenIdle()
+        case .ended:
+            waiting = nil
+            install = nil
+            installTask?.cancel()
+        case .settingsChanged:
+            if checksByItself != updater.checksByItself { checksByItself = updater.checksByItself }
+            if installsByItself != updater.installsByItself { installsByItself = updater.installsByItself }
         }
     }
 

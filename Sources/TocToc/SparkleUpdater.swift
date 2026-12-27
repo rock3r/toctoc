@@ -7,11 +7,20 @@ import Sparkle
 final class SparkleUpdater: NSObject, Updater {
     var onEvent: (UpdateEvent) -> Void = { _ in }
     private var controller: SPUStandardUpdaterController!
+    private var observations: [NSKeyValueObservation] = []
 
     override init() {
         super.init()
         controller = SPUStandardUpdaterController(
             startingUpdater: true, updaterDelegate: self, userDriverDelegate: self)
+        // Sparkle's window has a checkbox for automatic installs. Sparkle changes these on the main thread.
+        let changed: @Sendable () -> Void = { [weak self] in
+            MainActor.assumeIsolated { self?.onEvent(.settingsChanged) }
+        }
+        observations = [
+            controller.updater.observe(\.automaticallyChecksForUpdates) { _, _ in changed() },
+            controller.updater.observe(\.automaticallyDownloadsUpdates) { _, _ in changed() },
+        ]
     }
 
     var checksByItself: Bool {
@@ -36,6 +45,13 @@ extension SparkleUpdater: SPUUpdaterDelegate {
     ) -> Bool {
         onEvent(.ready(version: item.displayVersionString, install: install))
         return true
+    }
+
+    /// Sparkle does not call the next one when it starts a new cycle at once, so TocToc needs both.
+    func updater(_: SPUUpdater, didAbortWithError _: any Error) { onEvent(.ended) }
+
+    func updater(_: SPUUpdater, didFinishUpdateCycleFor _: SPUUpdateCheck, error _: (any Error)?) {
+        onEvent(.ended)
     }
 }
 
