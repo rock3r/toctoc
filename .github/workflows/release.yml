@@ -82,6 +82,7 @@ jobs:
           test -s "$file"
           # Installed copies read this from the newest release. Without it, they find no updates.
           test -s appcast.xml
+          test -s release-notes.md
           sha256sum "$file" > checksums.txt
 
           prerelease=()
@@ -90,5 +91,5 @@ jobs:
           fi
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
             || gh release create "$GITHUB_REF_NAME" --draft "${prerelease[@]}" \
-              --title "TocToc $RELEASE_VERSION" --generate-notes --verify-tag
+              --title "TocToc $RELEASE_VERSION" --notes-file release-notes.md --verify-tag
           gh release upload "$GITHUB_REF_NAME" "$file" checksums.txt appcast.xml --clobber
