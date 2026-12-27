@@ -48,6 +48,8 @@ final class AppModel {
         didSet { UserDefaults.standard.set(playsSound, forKey: "playsSound") }
     }
 
+    /// Nil when this build does not update itself.
+    @ObservationIgnored let updates: Updates?
     @ObservationIgnored private let revealer = PromptRevealer()
     @ObservationIgnored private let finder = RequesterFinder()
     @ObservationIgnored private lazy var banner = BannerController(model: self)
@@ -59,7 +61,15 @@ final class AppModel {
     var activeCount: Int { requests.count { $0.isActive && $0.phase != .opened } }
     var isPaused: Bool { pausedUntil.map { $0 > .now } ?? false }
 
+    init(updates: Updates? = .live()) {
+        self.updates = updates
+    }
+
     func start() {
+        updates?.isBusy = { [weak self] in
+            guard let self else { return false }
+            return isPaused || isTesting || requests.contains { $0.isActive }
+        }
         Task {
             for await event in PromptMonitor().events() { handle(event) }
         }

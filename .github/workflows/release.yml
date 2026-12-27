@@ -51,6 +51,7 @@ jobs:
       APPLE_NOTARY_API_KEY: ${{ secrets.APPLE_NOTARY_API_KEY }}
       APPLE_NOTARY_API_KEY_ID: ${{ secrets.APPLE_NOTARY_API_KEY_ID }}
       APPLE_NOTARY_API_ISSUER: ${{ secrets.APPLE_NOTARY_API_ISSUER }}
+      TOCTOC_UPDATE_PRIVATE_KEY: ${{ secrets.TOCTOC_UPDATE_PRIVATE_KEY }}
 
   publish:
     name: Attach the app to a draft GitHub release
@@ -79,6 +80,8 @@ jobs:
           cd release
           file="TocToc-$RELEASE_VERSION.zip"
           test -s "$file"
+          # Installed copies read this from the newest release. Without it, they find no updates.
+          test -s appcast.xml
           sha256sum "$file" > checksums.txt
 
           prerelease=()
@@ -88,4 +91,4 @@ jobs:
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
             || gh release create "$GITHUB_REF_NAME" --draft "${prerelease[@]}" \
               --title "TocToc $RELEASE_VERSION" --generate-notes --verify-tag
-          gh release upload "$GITHUB_REF_NAME" "$file" checksums.txt --clobber
+          gh release upload "$GITHUB_REF_NAME" "$file" checksums.txt appcast.xml --clobber

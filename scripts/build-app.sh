@@ -16,7 +16,8 @@ version="$(bash .github/scripts/derive-release-version.sh "v${VERSION:-0.0.0-dev
 bundle_version="${version%%[-+]*}"
 identity="${SIGN_IDENTITY:--}"
 
-flags=(-c release --product TocToc)
+# The app finds Sparkle in Contents/Frameworks.
+flags=(-c release --product TocToc -Xlinker -rpath -Xlinker @executable_path/../Frameworks)
 if [[ "${UNIVERSAL:-0}" == 1 ]]; then
   flags+=(--arch arm64 --arch x86_64)
 fi
@@ -25,9 +26,15 @@ binary="$(swift build "${flags[@]}" --show-bin-path)/TocToc"
 
 app=build/TocToc.app
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Frameworks"
 cp "$binary" "$app/Contents/MacOS/TocToc"
 cp LICENSE "$app/Contents/Resources/LICENSE"
+sparkle=.build/artifacts/sparkle/Sparkle
+cp "$sparkle/LICENSE" "$app/Contents/Resources/Sparkle-LICENSE"
+framework="$app/Contents/Frameworks/Sparkle.framework"
+ditto "$sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework" "$framework"
+# Only an app with a sandbox needs these.
+rm -rf "$framework/XPCServices" "$framework/Versions/B/XPCServices"
 cp Support/Info.plist "$app/Contents/Info.plist"
 plutil -replace CFBundleShortVersionString -string "$bundle_version" "$app/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$bundle_version" "$app/Contents/Info.plist"
@@ -53,10 +60,17 @@ if [[ ! -s "$app/Contents/Resources/Assets.car" ]] ||
   exit 1
 fi
 
-sign=(--force --options runtime --sign "$identity")
+sign=(--force --sign "$identity")
+# With an ad-hoc signature, the hardened runtime does not let the app load Sparkle.
 if [[ "$identity" != "-" ]]; then
-  sign+=(--timestamp)
+  sign+=(--options runtime --timestamp)
 fi
+# From the inside out. Sparkle's documentation says not to use --deep.
+codesign "${sign[@]}" "$framework/Versions/B/Autoupdate"
+codesign "${sign[@]}" "$framework/Versions/B/Updater.app"
+codesign "${sign[@]}" "$framework"
 codesign "${sign[@]}" "$app"
 codesign --verify --deep --strict "$app"
+# An app that cannot load Sparkle stops here, and not on the Mac of a user.
+[[ "$("$app/Contents/MacOS/TocToc" --version)" == "$version" ]]
 echo "Built $app $version ($(lipo -archs "$app/Contents/MacOS/TocToc"))"

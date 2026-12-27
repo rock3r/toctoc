@@ -11,6 +11,8 @@ TocToc is a Swift package with two parts: the `OnePasswordPrompts` library, and 
 
 `scripts/build-app.sh` makes an ad-hoc signature. macOS ties permissions to the signature, so you must give them again after each changed build. Set `SIGN_IDENTITY` to your own certificate to avoid this.
 
+A build without a `VERSION` never updates itself. Otherwise, an update would replace the app that you just built.
+
 See [RELEASING.md](RELEASING.md) for signing and releases.
 
 ## How it works
@@ -22,6 +24,12 @@ See [RELEASING.md](RELEASING.md) for signing and releases.
 | Open | It checks that the running app is signed by 1Password. Then it presses "SSH request waiting" in the 1Password menu. |
 
 The log text and the menu are not public interfaces. A 1Password update can break them. They were read in 1Password 8.12.50.
+
+## Updates
+
+The app uses [Sparkle](https://sparkle-project.org) to update itself. `Updates.swift` decides when to install, and `SparkleUpdater.swift` talks to Sparkle. `scripts/build-app.sh` copies Sparkle into the app and signs it.
+
+An installed copy reads `appcast.xml` from the latest GitHub release. The key in `Support/Info.plist` must match the signature of that file and of the app zip.
 
 ## Use the library in another app
 

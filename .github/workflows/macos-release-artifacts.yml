@@ -29,6 +29,8 @@ on:
         required: true
       APPLE_NOTARY_API_ISSUER:
         required: true
+      TOCTOC_UPDATE_PRIVATE_KEY:
+        required: true
 
 permissions:
   contents: read
@@ -135,11 +137,21 @@ jobs:
           echo "$APPLE_NOTARY_API_KEY" | base64 --decode > "$APPLE_NOTARY_API_KEY_PATH"
           scripts/notarize-app.sh build/TocToc.app "$RUNNER_TEMP/release/TocToc-$VERSION.zip"
 
+      - name: Write the signed list of updates
+        env:
+          UPDATE_PRIVATE_KEY: ${{ secrets.TOCTOC_UPDATE_PRIVATE_KEY }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          test -n "$UPDATE_PRIVATE_KEY"
+          scripts/make-appcast.sh "$RUNNER_TEMP/release/TocToc-$VERSION.zip" "$VERSION" "$RUNNER_TEMP/release/appcast.xml"
+
       - name: Upload the notarized app
         uses: actions/upload-artifact@v7
         with:
           name: toctoc-macos
-          path: ${{ runner.temp }}/release/TocToc-${{ inputs.version }}.zip
+          path: |
+            ${{ runner.temp }}/release/TocToc-${{ inputs.version }}.zip
+            ${{ runner.temp }}/release/appcast.xml
           if-no-files-found: error
           retention-days: 7
 
