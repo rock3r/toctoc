@@ -27,8 +27,8 @@ The [user guide](docs/USER_GUIDE.md#give-the-permissions) shows each step of the
 TocToc works on its own after the setup, and tells you when there is a new version. Click the lion to see the last requests, change the settings, or pause the alerts.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/c9fdeeab-cba2-4c69-9c89-f0a94225fa61.webp">
-  <img src="https://static.sebastiano.dev/public/bb1604b9-6c87-411f-9e10-3494ea136210.webp" width="448" alt="The TocToc menu, with five settings, the last requests, a button for a test request, a link to check for updates, and the version.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/738bdc42-ce01-41e2-bb88-ff45ee2ab55e.webp">
+  <img src="https://static.sebastiano.dev/public/03a4858b-6f67-4eea-8e4f-1701dd60532b.webp" width="448" alt="The TocToc menu, with five settings, the last requests, a button for a test request, a link to check for updates, and the version.">
 </picture>
 
 The [user guide](docs/USER_GUIDE.md) explains the alerts, the settings, and what to do when something does not work.
