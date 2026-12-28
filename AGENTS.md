@@ -13,6 +13,7 @@ TocToc is a macOS menu bar app. It tells the user when 1Password waits for an SS
 | `docs/USER_GUIDE.md` | How to set up and use the app. Update it when the user interface changes. |
 | `docs/DEVELOPING.md` | How the app works, how to build it, and how to use the library. |
 | `docs/RELEASING.md` | How to sign and release. |
+| `CHANGELOG.md` | What changed for users. People read it in the update window. Add to it when a change matters to them. |
 
 ## Commands
 

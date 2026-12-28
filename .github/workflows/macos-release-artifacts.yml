@@ -63,6 +63,8 @@ jobs:
             exit 1
           fi
           .github/scripts/derive-release-version.sh "v$REQUESTED_VERSION"
+          # Stop here, and not after the notarization, when the changelog has no text for it.
+          scripts/release-notes.sh "$REQUESTED_VERSION"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
   app:
@@ -145,6 +147,17 @@ jobs:
           test -n "$UPDATE_PRIVATE_KEY"
           scripts/make-appcast.sh "$RUNNER_TEMP/release/TocToc-$VERSION.zip" "$VERSION" "$RUNNER_TEMP/release/appcast.xml"
 
+      - name: Write the text of the GitHub release
+        env:
+          VERSION: ${{ inputs.version }}
+          README_URL: ${{ github.server_url }}/${{ github.repository }}#install
+        run: |
+          set -euo pipefail
+          {
+            scripts/release-notes.sh "$VERSION"
+            printf '\nTo install TocToc, read the [README](%s).\n' "$README_URL"
+          } > "$RUNNER_TEMP/release/release-notes.md"
+
       - name: Upload the notarized app
         uses: actions/upload-artifact@v7
         with:
@@ -152,6 +165,7 @@ jobs:
           path: |
             ${{ runner.temp }}/release/TocToc-${{ inputs.version }}.zip
             ${{ runner.temp }}/release/appcast.xml
+            ${{ runner.temp }}/release/release-notes.md
           if-no-files-found: error
           retention-days: 7
 

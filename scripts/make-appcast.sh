@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Writes the signed appcast.xml for a release. Installed copies of TocToc read it to find updates.
+# The text about the version comes from CHANGELOG.md.
 #
 # Usage: make-appcast.sh <TocToc-version.zip> <version> <appcast.xml>
 #
@@ -24,8 +25,11 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/toctoc-appcast.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 name="$(basename "$zip")"
 cp "$zip" "$work/$name"
-# Sparkle shows this text in its window. The real notes are on GitHub.
-echo "[See what is new in TocToc $version]($release/tag/v$version)" > "$work/${name%.zip}.md"
+# Sparkle shows this text in its window. A person can skip versions, so it links to the others.
+{
+  "$(dirname "$0")/release-notes.sh" "$version"
+  printf '\n[See all versions](%s)\n' "$release"
+} > "$work/${name%.zip}.md"
 
 # The tool reads the key from its input, so the key is not in the list of processes.
 printf '%s' "$UPDATE_PRIVATE_KEY" | "$tool" \

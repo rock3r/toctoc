@@ -1,6 +1,16 @@
 # Releasing TocToc
 
-Push a `v<semver>` tag, wait for the draft release, check it, and publish it.
+Write the changelog, push a `v<semver>` tag, wait for the draft release, check it, and publish it.
+
+## Write the changelog first
+
+Add a section to [`CHANGELOG.md`](../CHANGELOG.md), for example `## 0.2.0`, and merge it before you push the tag. People read this text in the update window and on the GitHub release. The workflow stops when the section is missing or empty.
+
+The text in the update window is part of the signed `appcast.xml`. If you edit the GitHub release later, the update window does not change.
+
+A pre-release such as `0.2.0-rc.1` uses the `## 0.2.0` section, unless it has its own.
+
+## Push the tag
 
 ```bash
 git tag v0.1.0
@@ -10,11 +20,11 @@ git push origin v0.1.0
 The [release workflow](../.github/workflows/release.yml) does this:
 
 1. It checks the tag, then runs the lint and the tests.
-2. It checks that the commit is on `main`.
+2. It checks that the commit is on `main`, and that the changelog has text for the version.
 3. It builds the app for Apple silicon and Intel, signs it with the Developer ID certificate, notarizes it and staples the ticket.
 4. It unpacks the final zip and checks the signature, the ticket and Gatekeeper.
-5. It writes `appcast.xml`, the signed list of updates.
-6. It attaches `TocToc-<version>.zip`, `checksums.txt` and `appcast.xml` to a draft release.
+5. It writes `appcast.xml`, the signed list of updates, with the text from the changelog.
+6. It attaches `TocToc-<version>.zip`, `checksums.txt` and `appcast.xml` to a draft release, with the same text.
 
 Installed copies find the update when you publish the draft as the latest release. **The latest release must always have `appcast.xml`.** Without it, no copy of TocToc finds updates.
 
@@ -22,7 +32,7 @@ A tag such as `v0.2.0-rc.1` makes a pre-release. macOS accepts only numbers as a
 
 ## Check signing before a tag
 
-Run the **Notarize macOS app** workflow from the Actions tab. It uses the same signing steps and publishes nothing. Download the zip from the workflow run.
+Run the **Notarize macOS app** workflow from the Actions tab. It uses the same signing steps and publishes nothing. The version that you give it needs a section in the changelog. Download the zip from the workflow run.
 
 ## Secrets
 
