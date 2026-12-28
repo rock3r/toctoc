@@ -28,7 +28,7 @@ TocToc works on its own after the setup, and tells you when there is a new versi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/c9fdeeab-cba2-4c69-9c89-f0a94225fa61.webp">
-  <img src="https://static.sebastiano.dev/public/bb1604b9-6c87-411f-9e10-3494ea136210.webp" width="448" alt="The TocToc menu, with three settings, the last requests, a button for a test request, and the version.">
+  <img src="https://static.sebastiano.dev/public/bb1604b9-6c87-411f-9e10-3494ea136210.webp" width="448" alt="The TocToc menu, with five settings, the last requests, a button for a test request, a link to check for updates, and the version.">
 </picture>
 
 The [user guide](docs/USER_GUIDE.md) explains the alerts, the settings, and what to do when something does not work.
