@@ -15,8 +15,14 @@ With TocToc, you see an alert at the top of the screen. It shows which tool prob
 
 You need macOS 26 or later, and 1Password 8 with its SSH agent turned on.
 
-1. Download the zip from the [latest release](https://github.com/rock3r/toctoc/releases/latest) and unpack it.
-2. Move TocToc to your Applications folder and open it. A lion appears in the menu bar.
+1. Install TocToc with [Homebrew](https://brew.sh):
+
+   ```bash
+   brew install --cask rock3r/tap/toctoc
+   ```
+
+   Or download the zip from the [latest release](https://github.com/rock3r/toctoc/releases/latest), unpack it, and move TocToc to your Applications folder.
+2. Open TocToc. A lion appears in the menu bar.
 3. Click the lion, and click **Show me how…** for each permission that is missing.
 4. Click **Send a test request** in the same menu to check that it works.
 
