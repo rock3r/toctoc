@@ -30,6 +30,10 @@ Installed copies find the update when you publish the draft as the latest releas
 
 A tag such as `v0.2.0-rc.1` makes a pre-release. macOS accepts only numbers as an app version, so that app shows `0.2.0`. Sparkle compares these numbers too, so a copy of `0.2.0-rc.1` does not update to `0.2.0`. Install the final version by hand on a Mac that has the pre-release.
 
+## Update the Homebrew cask
+
+After you publish a final release, update `Casks/toctoc.rb` in [rock3r/homebrew-tap](https://github.com/rock3r/homebrew-tap). Its README explains how. Skip this for a pre-release.
+
 ## Check signing before a tag
 
 Run the **Notarize macOS app** workflow from the Actions tab. It uses the same signing steps and publishes nothing. The version that you give it needs a section in the changelog. Download the zip from the workflow run.

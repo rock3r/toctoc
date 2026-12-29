@@ -156,3 +156,9 @@ To get new versions without a click, turn on **Install updates automatically**. 
 TocToc installs only updates that are signed with its own key. To stop all automatic contact with GitHub, turn off **Check for updates automatically**.
 
 To remove it, turn off **Open TocToc at login**, click **Quit**, and move the app to the Trash. Then remove TocToc from the two pages in System Settings.
+
+If you installed TocToc with Homebrew, it still updates itself. To remove it, run this command in place of moving the app to the Trash:
+
+```bash
+brew uninstall --cask rock3r/tap/toctoc
+```
