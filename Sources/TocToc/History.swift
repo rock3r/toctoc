@@ -23,7 +23,7 @@ struct Request: Identifiable, Equatable, Codable {
     var isTest = false
     /// The minute of this request is over, or it has a result.
     var isOver = false
-    /// The user closed the alert, so the menu bar does not count this request any more.
+    /// The user removed this request from the menu, or closed its alert. It stays in the history.
     var isDismissed = false
 
     var deadline: Date { date.addingTimeInterval(Double(OnePassword.promptLifetime.components.seconds)) }
@@ -100,8 +100,11 @@ final class History {
 
     var waiting: [Request] { requests.filter { !$0.isOver } }
 
+    /// The requests in the menu.
+    var listed: [Request] { waiting.filter { !$0.isDismissed } }
+
     /// How many requests need the user. The menu bar shows this number.
-    var unopenedCount: Int { waiting.count { $0.phase != .opened && !$0.isDismissed } }
+    var unopenedCount: Int { listed.count { $0.phase != .opened } }
 
     func add(_ date: Date) -> Request {
         // TocToc started again while this request waited.

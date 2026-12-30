@@ -36,6 +36,7 @@ import Testing
         history.update(ids[2]) { $0.isOver = true }
         #expect(history.unopenedCount == 1)
         #expect(history.waiting.count == 3)
+        #expect(history.listed.map(\.id) == [ids[3], ids[0]])
     }
 
     @Test func requestsStayForSevenDays() throws {

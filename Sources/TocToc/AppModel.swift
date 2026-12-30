@@ -121,7 +121,7 @@ final class AppModel {
     func open(_ id: Request.ID, isAutomatic: Bool = false) {
         history.update(id) { $0.phase = .opening }
         Task {
-            while let request = history.requests.first(where: { $0.id == id }), !request.isOver {
+            while let request = history.listed.first(where: { $0.id == id }) {
                 // A pause stops the retries, but not a click on Open.
                 if isAutomatic, isPaused {
                     history.update(id) { if $0.phase == .opening { $0.phase = .waiting } }
@@ -137,7 +137,7 @@ final class AppModel {
                     logger.notice("reveal: \(result.rawValue, privacy: .public)")
                     history.update(id) { $0.phase = next }
                     // The menu closes after a click on Open, so only the alert can say what went wrong.
-                    if !isAutomatic, result != .opened, !current.isOver { show(id) }
+                    if !isAutomatic, result != .opened, !current.isOver, !current.isDismissed { show(id) }
                 }
                 if result == .opened, shown == id { hide(after: 4) }
                 // The icon can come back while the request waits, for example at the end of a video.
@@ -147,7 +147,7 @@ final class AppModel {
         }
     }
 
-    /// Hides the alert and the number in the menu bar. The request itself still waits in 1Password.
+    /// Hides the request, and stops the retries. The request itself still waits in 1Password.
     func dismiss(_ id: Request.ID) {
         history.update(id) { $0.isDismissed = true }
         if shown == id { hideBanner() }

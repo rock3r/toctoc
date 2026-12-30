@@ -18,10 +18,10 @@ struct MenuView: View {
                     dismiss()
                 }
             }
-            if !model.history.waiting.isEmpty {
+            if !model.history.listed.isEmpty {
                 Divider()
                 VStack(alignment: .leading, spacing: 10) {
-                    ForEach(model.history.waiting) { request in
+                    ForEach(model.history.listed) { request in
                         WaitingRow(request: request) {
                             model.open(request.id)
                             dismiss()
@@ -111,11 +111,9 @@ private struct WaitingRow: View {
             Spacer()
             if request.phase != .opened {
                 Button("Open", action: open).controlSize(.small)
-                if !request.isDismissed {
-                    Button("Hide from the menu bar", systemImage: "xmark.circle.fill", action: hide)
-                        .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(.secondary)
-                        .help("Hide from the menu bar. This does not answer the request.")
-                }
+                Button("Dismiss", systemImage: "xmark.circle.fill", action: hide)
+                    .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(.secondary)
+                    .help("Dismiss. This does not answer the request in 1Password.")
             }
         }
     }

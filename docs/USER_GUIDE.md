@@ -86,7 +86,7 @@ If you turn off **Open the 1Password dialog for me**, the alert waits for you. C
   <img src="https://static.sebastiano.dev/public/a195cfc6-c5c5-4e8c-8640-57f08157fa8a.webp" width="600" alt="The TocToc alert. It says: 1Password is waiting for you. It has an Open button.">
 </picture>
 
-To hide the alert, move the pointer over it and click the **×** in its corner. This also removes the number in the menu bar. It does not answer the request.
+To hide the alert, move the pointer over it and click the **×** in its corner. This also removes the request from the TocToc menu, and TocToc stops trying to open its dialog. It does not answer the request. You can still open it from the 1Password icon in the menu bar.
 
 **When an app is in full screen**, macOS hides the menu bar, and TocToc cannot open the dialog. Move the pointer to the top of the screen. The menu bar appears, and TocToc opens the dialog.
 
@@ -101,7 +101,7 @@ Click the lion in the menu bar.
 
 | Item | What it does |
 | --- | --- |
-| A waiting request | Click **Open** to see the 1Password dialog. Click **×** to remove the number in the menu bar. |
+| A waiting request | Click **Open** to see the 1Password dialog. Click **×** to remove the request from the menu. It stays in the history. |
 | **Pause for 1 hour** | Stops the alerts, the sound, and the opening of the dialog. New requests still go to the history. Click **Resume** to stop the pause. |
 | **History…** | Opens the list of requests. |
 | **Settings…** | Opens the settings, the updates, and the version. |
