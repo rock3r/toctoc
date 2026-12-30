@@ -64,6 +64,24 @@ import Testing
         #expect(loaded.requests.count == 1 && loaded.waiting.count == 1)
     }
 
+    @Test func aRestartDoesNotAskAgainForAnOpenedRequest() {
+        let history = History(file: file)
+        let request = history.add(.now)
+        history.update(request.id) { $0.phase = .opened }
+        #expect(History(file: file).add(request.date).phase == .opened)
+    }
+
+    /// The log does not say which request is the test, so a result must not change another request.
+    @Test func aTestResultChangesNoOtherRequest() {
+        let history = History(file: file)
+        let now = Date.now
+        history.addTest(now - 60, .approved)
+        let request = history.add(now - 60)
+        #expect(history.requests.count == 2 && history.waiting.map(\.id) == [request.id])
+        #expect(history.expire(at: now) == request.id)
+        #expect(history.requests.first { $0.isTest }?.result == "Approved")
+    }
+
     @Test func clearKeepsWhatStillWaits() {
         let history = History(file: file)
         let old = history.add(.now - 100).id

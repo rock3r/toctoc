@@ -15,8 +15,8 @@ To install the app, see the [README](../README.md#install).
 macOS does not ask for these permissions, so you must turn them on in System Settings. The TocToc menu shows a card for each one that is missing.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/8f42d454-59d4-4acd-ac69-fafcc2cd6719.webp">
-  <img src="https://static.sebastiano.dev/public/8b67547c-15f1-4ec2-a5e8-d05f2093ed17.webp" width="448" alt="The top of the TocToc menu. A card says: Let TocToc open the dialog. It has a button: Show me how.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/ee2a8913-fb2b-40b7-b2e1-481ff4a032b9.webp">
+  <img src="https://static.sebastiano.dev/public/52e9ba1f-221e-4956-9b44-362b2750c3f8.webp" width="448" alt="The top of the TocToc menu. A card says: Let TocToc open the dialog. It has a button: Show me how.">
 </picture>
 
 Click **Show me how…**. TocToc opens the correct page of System Settings and shows the steps beside it.
@@ -71,8 +71,8 @@ You can approve or refuse the request. The result appears beside the button, and
 When 1Password hides a request, TocToc opens the 1Password dialog and shows this alert:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/e7abb031-d0db-4d6a-b751-b86dea31dda9.webp">
-  <img src="https://static.sebastiano.dev/public/9f85a8c4-56b7-4d89-9950-ce4453312df8.webp" width="600" alt="The TocToc alert. It says: Check the 1Password dialog. Below, it says that git asked, from Terminal, in the folder ~/src/website.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/09fb909a-ea37-46be-945f-63568e79cfcd.webp">
+  <img src="https://static.sebastiano.dev/public/79f44224-5cf6-4756-b782-8adcbb015128.webp" width="600" alt="The TocToc alert. It says: Check the 1Password dialog. Below, it says: Probably git from Terminal, in ~/src/website.">
 </picture>
 
 Read the 1Password dialog, then approve or refuse there. The ring around the icon shows the time that is left. 1Password refuses the request after 60 seconds.
@@ -82,8 +82,8 @@ The second line shows who probably asked. 1Password does not give this informati
 If you turn off **Open the 1Password dialog for me**, the alert waits for you. Click **Open** to see the dialog.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/a6d00c48-9833-41ce-ad7c-312f5ee4e314.webp">
-  <img src="https://static.sebastiano.dev/public/1cdfb433-7884-49d6-b5f0-8e763409ac04.webp" width="600" alt="The TocToc alert. It says: 1Password is waiting for you. It has an Open button.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/f431bf10-f126-4392-a74e-c586b8654219.webp">
+  <img src="https://static.sebastiano.dev/public/a195cfc6-c5c5-4e8c-8640-57f08157fa8a.webp" width="600" alt="The TocToc alert. It says: 1Password is waiting for you. It has an Open button.">
 </picture>
 
 To hide the alert, move the pointer over it and click the **×** in its corner. This also removes the number in the menu bar. It does not answer the request.
@@ -95,8 +95,8 @@ To hide the alert, move the pointer over it and click the **×** in its corner. 
 Click the lion in the menu bar.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/738bdc42-ce01-41e2-bb88-ff45ee2ab55e.webp">
-  <img src="https://static.sebastiano.dev/public/03a4858b-6f67-4eea-8e4f-1701dd60532b.webp" width="448" alt="The TocToc menu, with five settings, the last requests, a button for a test request, a link to check for updates, and the version.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/6b904b32-e011-4b18-9852-edc568f67920.webp">
+  <img src="https://static.sebastiano.dev/public/69fc219d-a009-4dc5-a41a-26e1dd58c361.webp" width="448" alt="The TocToc menu. It shows one waiting request with an Open button, and the buttons Pause for 1 hour, History, Settings and Quit.">
 </picture>
 
 | Item | What it does |
@@ -120,6 +120,11 @@ Click the lion in the menu bar.
 
 ### The history
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/fbe72b02-7b8b-4efa-a392-15ff9af4f616.webp">
+  <img src="https://static.sebastiano.dev/public/fd966e2f-be89-403e-a1df-e40bc29d75ae.webp" width="700" alt="The TocToc History window. It lists requests with the time, the tool, the probable app, the folder and the result. It has a search field and a button to clear the history.">
+</picture>
+
 The history shows the requests of the last 7 days. Click the title of a column to sort. Use the search field to find a tool, an app, a folder or a result.
 
 To remove all finished requests, click the trash button. The history is a file on your Mac, and TocToc does not send it anywhere.
@@ -131,7 +136,7 @@ To remove all finished requests, click the trash button. The history is a file o
 | Expired | Nobody answered in 60 seconds, so 1Password refused the request. |
 | Not opened | TocToc could not open the dialog. The text tells you why. |
 | Unknown | The time is over, and TocToc does not know how the request ended. |
-| Approved, Refused | Only for a test request. |
+| Approved, Refused | Only for a test request. The test has its own line, because the 1Password log does not say which request it caused. |
 
 ### The lion
 

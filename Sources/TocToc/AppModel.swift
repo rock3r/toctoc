@@ -29,7 +29,6 @@ final class AppModel {
     @ObservationIgnored private lazy var guide = PermissionGuideController(model: self)
     @ObservationIgnored private var hideTask: Task<Void, Never>?
     @ObservationIgnored private var pauseTask: Task<Void, Never>?
-    @ObservationIgnored private var testRequest: Request.ID?
     @ObservationIgnored private let logger = Logger(subsystem: "dev.sebastiano.toctoc", category: "app")
 
     var shownRequest: Request? { history.requests.first { $0.id == shown } }
@@ -101,12 +100,8 @@ final class AppModel {
         let id = request.id
         Task {
             let requester = await finder.find()
-            // Only a request that surely comes from TocToc may have this label. People trust it.
-            let isTest =
-                isTesting && testRequest == nil && requester?.isAmbiguous == false
-                && requester?.originBundleURL?.standardizedFileURL == Bundle.main.bundleURL.standardizedFileURL
-            if isTest { testRequest = id }
-            history.update(id) { ($0.requester, $0.isTest) = (requester, isTest) }
+            // Even during a test this is a guess, so it never gets the label of the test. People trust that label.
+            history.update(id) { $0.requester = requester }
         }
         Task {
             // 1Password logs no answer. Without this, an answered request would seem to wait forever.
@@ -115,17 +110,23 @@ final class AppModel {
             // An expired request stays on screen a little longer, to say so.
             if shown == id, shownRequest?.phase != .expired { hideBanner() }
         }
-        guard !isPaused else { return }
+        // After a restart, the monitor reports again a request that the user already handled.
+        guard !isPaused, !request.isDismissed, request.phase != .opened else { return }
 
         show(id)
         if playsSound { NSSound(named: "Submarine")?.play() }
-        if opensDialog { open(id) }
+        if opensDialog { open(id, isAutomatic: true) }
     }
 
-    func open(_ id: Request.ID) {
+    func open(_ id: Request.ID, isAutomatic: Bool = false) {
         history.update(id) { $0.phase = .opening }
         Task {
             while let request = history.requests.first(where: { $0.id == id }), !request.isOver {
+                // A pause stops the retries, but not a click on Open.
+                if isAutomatic, isPaused {
+                    history.update(id) { if $0.phase == .opening { $0.phase = .waiting } }
+                    return
+                }
                 let result = await revealer.reveal()
                 guard let phase = history.requests.first(where: { $0.id == id })?.phase else { return }
                 let isRetry = phase == .blocked(.menuBarHidden) || phase == .blocked(.menuBarIconMissing)
@@ -206,28 +207,25 @@ final class AppModel {
     func runTest() {
         guard !isTesting else { return }
         isTesting = true
-        testRequest = nil
         testMessage = "Answer the test request in 1Password."
         Task {
+            let start = Date.now
             let answer = await TestRequest.run()
-            let id = testRequest
             isTesting = false
+            let wasHidden = history.requests.contains { !$0.isTest && $0.date >= start }
             testMessage =
                 switch answer {
-                case .success where id == nil:
+                case .success where !wasHidden:
                     "The test worked, but 1Password showed the dialog itself, so there was no alert."
                 case .success: "The test worked. You approved the request."
                 case .failure(let problem): problem.message
                 }
-            guard let id else { return }
+            // The log does not say which request is the test, so the test has its own line in the history.
             switch answer {
-            case .success: history.update(id) { ($0.phase, $0.isOver) = (.approved, true) }
+            case .success: history.addTest(start, .approved)
             case .failure(.refused):
-                // 1Password writes the time-out to its log at about the same time.
-                history.update(id) {
-                    if $0.phase != .expired { $0.phase = $0.deadline.timeIntervalSinceNow < 2 ? .expired : .refused }
-                    $0.isOver = true
-                }
+                let lifetime = Double(OnePassword.promptLifetime.components.seconds)
+                history.addTest(start, -start.timeIntervalSinceNow < lifetime ? .refused : .expired)
             case .failure: break
             }
         }

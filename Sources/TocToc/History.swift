@@ -98,9 +98,9 @@ final class History {
 
     func add(_ date: Date) -> Request {
         // TocToc started again while this request waited.
-        if let index = requests.firstIndex(where: { $0.date == date }) {
+        if let index = requests.firstIndex(where: { $0.date == date && !$0.isTest }) {
             requests[index].isOver = false
-            requests[index].phase = .waiting
+            if requests[index].phase != .opened { requests[index].phase = .waiting }
             return requests[index]
         }
         let request = Request(date: date)
@@ -108,6 +108,15 @@ final class History {
         removeOld()
         save()
         return request
+    }
+
+    /// A test knows its own answer, so it never waits here.
+    func addTest(_ date: Date, _ phase: Request.Phase) {
+        var request = Request(date: date)
+        (request.phase, request.isTest, request.isOver) = (phase, true, true)
+        requests.append(request)
+        requests.sort { $0.date > $1.date }
+        save()
     }
 
     func update(_ id: Request.ID, _ change: (inout Request) -> Void) {
@@ -119,7 +128,7 @@ final class History {
     /// The log does not say which request ended, and it also reports dialogs that were never hidden.
     /// Every request lives equally long, so only one that started a minute before can be the one.
     func expire(at date: Date) -> Request.ID? {
-        let candidates = requests.filter { $0.phase != .expired && $0.phase != .approved }
+        let candidates = requests.filter { $0.phase != .expired && !$0.isTest }
         func distance(_ request: Request) -> TimeInterval { abs(request.deadline.timeIntervalSince(date)) }
         guard let match = candidates.min(by: { distance($0) < distance($1) }), distance(match) < 5 else { return nil }
         update(match.id) {

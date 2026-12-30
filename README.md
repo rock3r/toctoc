@@ -3,8 +3,8 @@
 TocToc tells you when 1Password waits for you to approve an SSH request, and opens the approval dialog.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/e7abb031-d0db-4d6a-b751-b86dea31dda9.webp">
-  <img src="https://static.sebastiano.dev/public/9f85a8c4-56b7-4d89-9950-ce4453312df8.webp" width="600" alt="The TocToc alert. It says: Check the 1Password dialog. Below, it says that git asked, from Terminal, in the folder ~/src/website.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/09fb909a-ea37-46be-945f-63568e79cfcd.webp">
+  <img src="https://static.sebastiano.dev/public/79f44224-5cf6-4756-b782-8adcbb015128.webp" width="600" alt="The TocToc alert. It says: Check the 1Password dialog. Below, it says: Probably git from Terminal, in ~/src/website.">
 </picture>
 
 1Password hides its dialog when the request comes from a background app. It only adds a dot to its menu bar icon. After 60 seconds it refuses the request, and your `git push` fails.
@@ -33,8 +33,8 @@ The [user guide](docs/USER_GUIDE.md#give-the-permissions) shows each step of the
 TocToc works on its own after the setup, and tells you when there is a new version. Click the lion to pause the alerts, open the history of requests, or change the settings.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/738bdc42-ce01-41e2-bb88-ff45ee2ab55e.webp">
-  <img src="https://static.sebastiano.dev/public/03a4858b-6f67-4eea-8e4f-1701dd60532b.webp" width="448" alt="The TocToc menu, with five settings, the last requests, a button for a test request, a link to check for updates, and the version.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/6b904b32-e011-4b18-9852-edc568f67920.webp">
+  <img src="https://static.sebastiano.dev/public/69fc219d-a009-4dc5-a41a-26e1dd58c361.webp" width="448" alt="The TocToc menu. It shows one waiting request with an Open button, and the buttons Pause for 1 hour, History, Settings and Quit.">
 </picture>
 
 The [user guide](docs/USER_GUIDE.md) explains the alerts, the settings, and what to do when something does not work.
