@@ -25,6 +25,14 @@ See [RELEASING.md](RELEASING.md) for signing and releases.
 
 The log text and the menu are not public interfaces. A 1Password update can break them. They were read in 1Password 8.12.50.
 
+## Read the log
+
+TocToc writes its events to the system log. They have no tools, apps or folders in them. To see the last day:
+
+```bash
+/usr/bin/log show --last 1d --predicate 'subsystem == "dev.sebastiano.toctoc"'
+```
+
 ## Updates
 
 The app uses [Sparkle](https://sparkle-project.org) to update itself. `Updates.swift` decides when to install, and `SparkleUpdater.swift` talks to Sparkle. `scripts/build-app.sh` copies Sparkle into the app and signs it.

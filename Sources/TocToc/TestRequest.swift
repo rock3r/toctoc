@@ -7,13 +7,15 @@ import OnePasswordPrompts
 /// from a second, short-lived copy of TocToc. If TocToc asked itself, only the first test would work.
 enum TestRequest {
     enum Problem: String, Error {
-        case noKeys, cannotPrepare, refused, noAnswer
+        case noAgent, noKeys, cannotPrepare, refused, noAnswer
 
         var message: String {
             switch self {
-            case .noKeys: "The 1Password SSH agent offers no keys."
-            case .cannotPrepare: "Could not prepare the test."
-            case .refused: "Test done: the request was refused or it expired."
+            case .noAgent:
+                "TocToc cannot reach the 1Password SSH agent. Open 1Password, and check that the agent is on."
+            case .noKeys: "The 1Password SSH agent is on, but it offers no SSH keys."
+            case .cannotPrepare: "TocToc could not prepare the test."
+            case .refused: "The test request was refused, or it expired."
             case .noAnswer: "The test did not finish."
             }
         }
@@ -71,6 +73,8 @@ enum TestRequest {
             OnePassword.currentLogURL.path(percentEncoded: false)
             .components(separatedBy: "/Library/Application Support/")[0] + "/t/agent.sock"
         let list = sshAdd(["-L"], socket: socket)
+        // 1 means that the agent answered and has no keys. 2 means that no agent answered.
+        guard list.status == 0 || list.status == 1 else { return .noAgent }
         guard list.status == 0, let key = list.output.split(separator: "\n").first else { return .noKeys }
         let file = FileManager.default.temporaryDirectory.appending(path: "toctoc-test-\(UUID().uuidString).pub")
         guard (try? Data("\(key)\n".utf8).write(to: file)) != nil else { return .cannotPrepare }

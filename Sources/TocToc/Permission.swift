@@ -19,7 +19,12 @@ enum Permission {
     var reason: String {
         switch self {
         case .log: "TocToc only reads the 1Password log."
-        case .control: "TocToc only opens the waiting request. It never answers the dialog."
+        case .control:
+            if #available(macOS 27.3, *) {
+                "TocToc only opens the waiting request. It never answers the dialog."
+            } else {
+                "TocToc only opens the waiting request. It never answers the dialog. On this version of macOS, the permission covers all apps."
+            }
         }
     }
 

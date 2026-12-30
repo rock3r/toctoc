@@ -30,6 +30,9 @@ final class Updates {
     /// The new version that waits for the user.
     private(set) var waiting: String?
 
+    /// The new version is downloaded. `check()` then installs it at once and opens TocToc again.
+    var isReady: Bool { install != nil }
+
     var checksByItself: Bool {
         didSet {
             if updater.checksByItself != checksByItself { updater.checksByItself = checksByItself }
@@ -47,7 +50,7 @@ final class Updates {
 
     @ObservationIgnored private let updater: any Updater
     @ObservationIgnored private let retryInterval: Duration
-    @ObservationIgnored private var install: (() -> Void)?
+    private var install: (() -> Void)?
     @ObservationIgnored private var installTask: Task<Void, Never>?
 
     init(updater: any Updater, retryInterval: Duration = .seconds(30)) {

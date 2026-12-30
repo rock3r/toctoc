@@ -21,7 +21,7 @@
     <key>SURequireSignedFeed</key><true/>
     <key>SURequireFeedBundleIdentifier</key><true/>
     <key>SUAllowsPackageUpdates</key><false/>
-    <!-- Both are settings in the menu. These are the values at the start. -->
+    <!-- Both are in the settings. These are the values at the start. -->
     <key>SUEnableAutomaticChecks</key><true/>
     <key>SUAutomaticallyUpdate</key><false/>
     <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Sebastiano Poggi. Apache License 2.0.</string>

@@ -53,7 +53,7 @@ import Testing
         updates.installsByItself = false
         try await Task.sleep(for: .milliseconds(50))
         #expect(installs == 0)
-        #expect(updates.waiting == "1.2.0")
+        #expect(updates.waiting == "1.2.0" && updates.isReady)
         updates.check()
         #expect(installs == 1 && updater.checks == 0)
     }
