@@ -5,7 +5,7 @@ import Darwin
 ///
 /// 1Password does not report who asked. This is a best guess from the open connections to its
 /// SSH agent, for display only. Do not use it for a security decision.
-public struct Requester: Sendable, Equatable {
+public struct Requester: Sendable, Equatable, Codable {
     /// The tool that asked, such as `git` or `ssh`.
     public let command: String
     /// The app or background program that started the tool.

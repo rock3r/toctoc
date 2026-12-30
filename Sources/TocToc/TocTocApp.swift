@@ -28,9 +28,16 @@ struct TocTocApp: App {
             MenuView().environment(model)
         } label: {
             Image(nsImage: icon.image).accessibilityLabel("TocToc")
-            if model.activeCount > 0 { Text("\(model.activeCount)") }
+            if model.history.unopenedCount > 0 { Text("\(model.history.unopenedCount)") }
         }
         .menuBarExtraStyle(.window)
+
+        Window("TocToc History", id: HistoryView.windowID) { HistoryView(history: model.history) }
+            .defaultSize(width: 800, height: 460)
+            .defaultLaunchBehavior(.suppressed)
+            .restorationBehavior(.disabled)
+
+        Settings { SettingsView().environment(model) }
     }
 
     private var icon: MenuBarIcon {

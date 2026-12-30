@@ -2,6 +2,17 @@
 
 The release workflow copies the section of a version to the update window and to the GitHub release.
 
+## 0.3.0
+
+- New: a **History** window. It keeps requests for 7 days, and you can search, sort and clear it.
+- New: a **Settings** window with the settings, the updates and the version. The menu is much shorter.
+- When an app is in full screen, TocToc now says that the menu bar is hidden. Move the pointer to the top of the screen, and TocToc opens the dialog. Before, it said that 1Password had no icon.
+- The number in the menu bar goes away when the time of the request is over. You can also remove it with **×**.
+- The history no longer marks the wrong request as expired.
+- The test tells you if the 1Password SSH agent is off, or if it is on and has no keys.
+- The buttons in the alert no longer look disabled.
+- TocToc always says that the app behind a request is a guess.
+
 ## 0.2.0
 
 TocToc can now update itself.

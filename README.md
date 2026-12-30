@@ -24,13 +24,13 @@ You need macOS 26 or later, and 1Password 8 with its SSH agent turned on.
    Or download the zip from the [latest release](https://github.com/rock3r/toctoc/releases/latest), unpack it, and move TocToc to your Applications folder.
 2. Open TocToc. A lion appears in the menu bar.
 3. Click the lion, and click **Show me how…** for each permission that is missing.
-4. Click **Send a test request** in the same menu to check that it works.
+4. Click **Settings…** in the same menu, and click **Send a test request** to check that it works.
 
 The [user guide](docs/USER_GUIDE.md#give-the-permissions) shows each step of the permissions.
 
 ## Use
 
-TocToc works on its own after the setup, and tells you when there is a new version. Click the lion to see the last requests, change the settings, or pause the alerts.
+TocToc works on its own after the setup, and tells you when there is a new version. Click the lion to pause the alerts, open the history of requests, or change the settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://static.sebastiano.dev/public/738bdc42-ce01-41e2-bb88-ff45ee2ab55e.webp">
@@ -44,11 +44,13 @@ The [user guide](docs/USER_GUIDE.md) explains the alerts, the settings, and what
 | Permission | What TocToc does with it |
 | --- | --- |
 | Read 1Password data | It reads the 1Password log, to see that a request waits. |
-| Control 1Password | It opens the waiting request from the 1Password menu. |
+| Control 1Password | It opens the waiting request from the 1Password menu. Before macOS 27.3, macOS can only give this permission for all apps. TocToc still uses it only for 1Password. |
 
 TocToc does not read your passwords or your private keys.
 
-TocToc uses the network only for updates. It contacts GitHub to look for a new version and to download it. You can turn off the automatic checks in the menu.
+TocToc uses the network only for updates. It contacts GitHub to look for a new version and to download it. You can turn off the automatic checks in the settings.
+
+TocToc keeps a history of requests for 7 days, in a file on your Mac. It has the time, the tool, the app, the folder and the result. You can clear it at any time.
 
 ## Contribute
 

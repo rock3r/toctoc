@@ -125,7 +125,7 @@ struct PermissionGuideCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             HStack {
-                Text(isAllowed ? "All set" : permission.title).font(.headline)
+                Text(isAllowed ? "Permission given" : permission.title).font(.headline)
                 Spacer()
                 Button("Close", systemImage: "xmark.circle.fill", action: close)
                     .labelStyle(.iconOnly)

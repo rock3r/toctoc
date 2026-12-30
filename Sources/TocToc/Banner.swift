@@ -61,7 +61,7 @@ struct BannerView: View {
                         Text(detail(for: request))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
-                            .lineLimit(2)
+                            .lineLimit(3)
                             .truncationMode(.middle)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -73,7 +73,7 @@ struct BannerView: View {
                 .frame(width: 440)
                 .solidGlass(cornerRadius: 26)
                 .overlay(alignment: .topLeading) {
-                    Button("Dismiss", systemImage: "xmark.circle.fill") { model.dismiss() }
+                    Button("Hide alert", systemImage: "xmark.circle.fill") { model.dismiss(request.id) }
                         .labelStyle(.iconOnly)
                         .buttonStyle(.plain)
                         .foregroundStyle(.secondary)
@@ -91,6 +91,9 @@ struct BannerView: View {
         switch request.phase {
         case .expired: "The request expired"
         case .opened: "Check the 1Password dialog"
+        case .approved, .refused: "The test request is answered"
+        case .blocked(.menuBarHidden): "1Password is waiting for you"
+        case .blocked: "TocToc could not open the dialog"
         default: "1Password is waiting for you"
         }
     }
@@ -98,11 +101,15 @@ struct BannerView: View {
     private func detail(for request: Request) -> String {
         switch request.phase {
         case .blocked(.controlNotAllowed):
-            "macOS does not let TocToc open the dialog. Click the 1Password icon in the menu bar."
-        case .blocked(.menuBarIconMissing): "1Password has no menu bar icon, so TocToc cannot open the dialog."
+            "macOS does not allow it yet. For this request, click the 1Password icon in the menu bar."
+        case .blocked(.menuBarHidden):
+            "The menu bar is hidden. Move the pointer to the top of the screen, and TocToc opens the dialog."
+        case .blocked(.menuBarIconMissing):
+            "The 1Password icon is not in the menu bar. Turn it on in 1Password, or in System Settings > Menu Bar."
         case .blocked(.nothingWaiting): "The 1Password menu has no waiting request. You may have answered it already."
         case .blocked(.notRunning): "1Password is not running."
-        case .blocked(.signatureNotTrusted): "The running app is not signed by 1Password, so TocToc did not touch it."
+        case .blocked(.signatureNotTrusted):
+            "The running 1Password app is not signed by 1Password, so TocToc did not touch it."
         default: request.summary
         }
     }
@@ -110,16 +117,36 @@ struct BannerView: View {
     @ViewBuilder private func action(for request: Request) -> some View {
         switch request.phase {
         case .waiting:
-            Button("Open") { model.open(request.id) }.buttonStyle(.glassProminent)
+            Button("Open") { model.open(request.id) }.buttonStyle(AlertButtonStyle(isProminent: true))
         case .opening:
             ProgressView().controlSize(.small)
         case .blocked(.controlNotAllowed):
-            Button("Allow…") { model.openSettings(for: .control) }.buttonStyle(.glassProminent)
+            Button("Show me how…") { model.openSettings(for: .control) }.buttonStyle(
+                AlertButtonStyle(isProminent: true))
+        case .blocked(.menuBarHidden):
+            // TocToc tries again by itself.
+            EmptyView()
         case .blocked:
-            Button("Try again") { model.open(request.id) }.buttonStyle(.glass)
-        case .opened, .expired:
+            Button("Try again") { model.open(request.id) }.buttonStyle(AlertButtonStyle())
+        case .opened, .expired, .approved, .refused:
             EmptyView()
         }
+    }
+}
+
+/// The alert is never the active window, and macOS then draws its own buttons as if they were disabled.
+private struct AlertButtonStyle: ButtonStyle {
+    var isProminent = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .fontWeight(.medium)
+            .fixedSize()
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(isProminent ? AnyShapeStyle(.tint.opacity(0.3)) : AnyShapeStyle(.quaternary), in: .capsule)
+            .contentShape(.capsule)
+            .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 
@@ -142,7 +169,7 @@ private struct CountdownIcon: View {
             }
             .frame(width: 56, height: 56)
             .accessibilityElement()
-            .accessibilityLabel("\(Int(left * total)) seconds left")
+            .accessibilityLabel(Text("\(Duration.seconds(Int(left * total)), format: .units(width: .wide)) left"))
         }
     }
 

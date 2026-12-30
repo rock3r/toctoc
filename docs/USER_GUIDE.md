@@ -41,7 +41,7 @@ This permission lets TocToc read the 1Password log. It is in **System Settings >
 
 ### Open the dialog
 
-This permission lets TocToc control 1Password, and no other app. Its place depends on your macOS version.
+TocToc uses this permission only for 1Password. Its place depends on your macOS version.
 
 **On macOS 27.3 or later**, it is in **System Settings > Privacy & Security > System & App Protection Override**.
 
@@ -58,13 +58,13 @@ This permission lets TocToc control 1Password, and no other app. Its place depen
 6. Set 1Password to **Always**.
 7. Click **Done**.
 
-**On older versions**, it is in **System Settings > Privacy & Security > Accessibility**. Turn on **TocToc**.
+**On older versions**, it is in **System Settings > Privacy & Security > Accessibility**. Turn on **TocToc**. These versions cannot limit the permission to one app, so it covers all apps.
 
 ### Check that it works
 
-Click **Send a test request** in the TocToc menu. After 2 seconds, 1Password asks you to approve a real request from TocToc. TocToc uses it to sign a few random bytes, and nothing leaves your Mac.
+Click the lion, click **Settings…**, and then click **Send a test request**. 1Password asks you to approve a real request from TocToc. TocToc uses it to sign a few random bytes, and nothing leaves your Mac.
 
-You can approve or refuse the request. The result appears at the bottom of the TocToc menu.
+You can approve or refuse the request. The result appears beside the button, and in the history.
 
 ## Answer a request
 
@@ -86,7 +86,9 @@ If you turn off **Open the 1Password dialog for me**, the alert waits for you. C
   <img src="https://static.sebastiano.dev/public/1cdfb433-7884-49d6-b5f0-8e763409ac04.webp" width="600" alt="The TocToc alert. It says: 1Password is waiting for you. It has an Open button.">
 </picture>
 
-To hide the alert, move the pointer over it and click the **×** in its corner. This does not answer the request.
+To hide the alert, move the pointer over it and click the **×** in its corner. This also removes the number in the menu bar. It does not answer the request.
+
+**When an app is in full screen**, macOS hides the menu bar, and TocToc cannot open the dialog. Move the pointer to the top of the screen. The menu bar appears, and TocToc opens the dialog.
 
 ## Use the menu
 
@@ -99,32 +101,44 @@ Click the lion in the menu bar.
 
 | Item | What it does |
 | --- | --- |
+| A waiting request | Click **Open** to see the 1Password dialog. Click **×** to remove the number in the menu bar. |
+| **Pause for 1 hour** | Stops the alerts, the sound, and the opening of the dialog. New requests still go to the history. Click **Resume** to stop the pause. |
+| **History…** | Opens the list of requests. |
+| **Settings…** | Opens the settings, the updates, and the version. |
+
+### The settings
+
+| Item | What it does |
+| --- | --- |
 | **Open the 1Password dialog for me** | Opens the dialog when a request arrives. Turn it off to get only the alert. |
 | **Play a sound** | Plays a sound with each alert. |
 | **Open TocToc at login** | Starts TocToc when you log in to your Mac. |
+| **Send a test request** | Asks 1Password for a real approval, to check the setup. |
 | **Check for updates automatically** | Looks for a new version of TocToc once a day. |
 | **Install updates automatically** | Installs a new version without a question. It is off at the start. |
-| **Check for updates** | Looks for a new version now. |
-| **Send a test request** | Asks 1Password for a real approval, to check the setup. |
-| **Pause for 1 hour** | Stops the alerts, the sound, and the opening of the dialog. New requests still appear in the list. Click **Resume** to stop the pause. |
+| **Check for Updates…** | Looks for a new version now. |
 
-### The last requests
+### The history
 
-The menu shows up to five requests. TocToc forgets them when you quit.
+The history shows the requests of the last 7 days. Click the title of a column to sort. Use the search field to find a tool, an app, a folder or a result.
 
-| Label | Meaning |
+To remove all finished requests, click the trash button. The history is a file on your Mac, and TocToc does not send it anywhere.
+
+| Result | Meaning |
 | --- | --- |
 | Waiting | 1Password still waits for your answer. |
 | Dialog opened | TocToc opened the dialog. It does not know if you approved or refused. |
 | Expired | Nobody answered in 60 seconds, so 1Password refused the request. |
-| Result unknown | The time is over, and TocToc did not open the dialog or see the request expire. |
+| Not opened | TocToc could not open the dialog. The text tells you why. |
+| Unknown | The time is over, and TocToc does not know how the request ended. |
+| Approved, Refused | Only for a test request. |
 
 ### The lion
 
 | In the menu bar | Meaning |
 | --- | --- |
 | Lion | TocToc is watching 1Password. |
-| Lion with a number | This many requests wait, and TocToc did not open their dialogs. |
+| Lion with a number | This many requests wait, and TocToc did not open their dialogs. The number goes away after one minute, or when you click **×**. |
 | Lion with a pause sign | The alerts are paused. |
 | Lion with **!** | A permission is missing, or TocToc cannot read the 1Password log. Open the menu to see which. |
 
@@ -133,17 +147,19 @@ The menu shows up to five requests. TocToc forgets them when you quit.
 | Message | What to do |
 | --- | --- |
 | macOS does not let TocToc read the 1Password log. | [Give the first permission](#see-waiting-requests). |
-| macOS does not let TocToc open the dialog. | Click **Allow…** in the alert and [give the second permission](#open-the-dialog). For the current request, click the 1Password icon in the menu bar. |
+| macOS does not allow it yet. | Click **Show me how…** in the alert and [give the second permission](#open-the-dialog). For the current request, click the 1Password icon in the menu bar. |
 | The 1Password log does not exist. | Install 1Password 8 and open it. |
-| 1Password has no menu bar icon. | In 1Password, open **Settings > General** and turn on **Keep 1Password in the menu bar**. |
+| The menu bar is hidden. | An app is in full screen. Move the pointer to the top of the screen, and TocToc opens the dialog. |
+| The 1Password icon is not in the menu bar. | In 1Password, open **Settings > General** and turn on **Keep 1Password in the menu bar**. If it is on, open **System Settings > Menu Bar** and allow 1Password there. |
 | The 1Password menu has no waiting request. | You may have answered it already. If not, click **Try again**. |
 | 1Password is not running. | Open 1Password. |
-| The running app is not signed by 1Password. | TocToc did not touch the app. Install 1Password again from its official website. |
-| The 1Password SSH agent offers no keys. | Turn on the SSH agent in the 1Password settings, and add an SSH key to 1Password. |
+| The running 1Password app is not signed by 1Password. | TocToc did not touch the app. Install 1Password again from its official website. |
+| TocToc cannot reach the 1Password SSH agent. | Open 1Password, and turn on the SSH agent in its settings. |
+| The 1Password SSH agent is on, but it offers no SSH keys. | Add an SSH key to 1Password. |
 
 **No alert appears, but the dialog does.** This is normal when 1Password shows the dialog itself. TocToc only reacts to requests that 1Password hides.
 
-**It stopped working after a 1Password update.** TocToc depends on the 1Password log and menu, and an update can change them. Look for a new [release](https://github.com/rock3r/toctoc/releases), or [open an issue](https://github.com/rock3r/toctoc/issues) with the two version numbers. You find the TocToc version at the bottom of its menu.
+**It stopped working after a 1Password update.** TocToc depends on the 1Password log and menu, and an update can change them. Look for a new [release](https://github.com/rock3r/toctoc/releases), or [open an issue](https://github.com/rock3r/toctoc/issues) with the two version numbers. To find the TocToc version, open **Settings… > About**.
 
 ## Update or remove TocToc
 
@@ -156,6 +172,8 @@ To get new versions without a click, turn on **Install updates automatically**. 
 TocToc installs only updates that are signed with its own key. To stop all automatic contact with GitHub, turn off **Check for updates automatically**.
 
 To remove it, turn off **Open TocToc at login**, click **Quit**, and move the app to the Trash. Then remove TocToc from the two pages in System Settings.
+
+The history stays on your Mac. To delete it too, clear it before you quit TocToc, or move the folder `~/Library/Application Support/dev.sebastiano.toctoc` to the Trash.
 
 If you installed TocToc with Homebrew, it still updates itself. To remove it, run this command in place of moving the app to the Trash:
 

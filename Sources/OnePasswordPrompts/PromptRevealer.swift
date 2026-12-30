@@ -2,7 +2,7 @@ import AppKit
 import ApplicationServices
 import Security
 
-public enum RevealResult: Sendable, Equatable {
+public enum RevealResult: String, Sendable, Equatable, Codable {
     /// The menu entry was pressed, so 1Password should now show its dialog.
     case opened
     /// macOS does not let this app control 1Password.
@@ -10,7 +10,10 @@ public enum RevealResult: Sendable, Equatable {
     case notRunning
     /// The running app is not signed by 1Password, so nothing was pressed.
     case signatureNotTrusted
-    /// 1Password has no menu bar icon. "Keep 1Password in the menu bar" is probably off.
+    /// The menu bar is hidden, usually by an app in full screen. The icon of 1Password comes back with
+    /// the menu bar, for example when the pointer touches the top of the screen.
+    case menuBarHidden
+    /// The menu bar is there, but 1Password has no icon in it. It is off in 1Password or in System Settings.
     case menuBarIconMissing
     /// The menu has no waiting request. It was answered, it expired, or 1Password changed its menu.
     case nothingWaiting
@@ -59,7 +62,9 @@ public actor PromptRevealer {
 
         let root = Element(AXUIElementCreateApplication(app.processIdentifier))
         root.setTimeout(1)
-        guard let icon = root.element("AXExtrasMenuBar")?.children.first else { return .menuBarIconMissing }
+        guard let icon = root.element("AXExtrasMenuBar")?.children.first else {
+            return Self.isMenuBarHidden ? .menuBarHidden : .menuBarIconMissing
+        }
 
         // The log line can come just before the menu changes, so allow a second try.
         for attempt in 0..<2 {
@@ -67,6 +72,32 @@ public actor PromptRevealer {
             if await pressWaitingEntry(below: icon, root: root) { return .opened }
         }
         return .nothingWaiting
+    }
+
+    /// macOS removes every menu bar icon from the Accessibility tree while the menu bar is hidden.
+    ///
+    /// `NSApplication.currentSystemPresentationOptions` does not report the full screen of another app, and on
+    /// a Mac with a notch a window in full screen has the same frame as a large normal window. But an app in
+    /// full screen has a space of its own, without the desktop. Checked on macOS 27.3.
+    private static var isMenuBarHidden: Bool {
+        // "Automatically hide and show the menu bar" is set to "Always".
+        if UserDefaults.standard.bool(forKey: "_HIHideMenuBar") { return true }
+        var displays = [CGDirectDisplayID](repeating: 0, count: 16)
+        var count: UInt32 = 0
+        guard CGGetActiveDisplayList(16, &displays, &count) == .success else { return false }
+        let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[CFString: Any]] ?? []
+        let desktops = windows.compactMap { window -> CGRect? in
+            // Finder draws no desktop when its icons are off, so the wallpaper counts too.
+            guard
+                window[kCGWindowLayer] as? Int == Int(CGWindowLevelForKey(.desktopIconWindow))
+                    || window[kCGWindowOwnerName] as? String == "Wallpaper",
+                let bounds = window[kCGWindowBounds] as? NSDictionary
+            else { return nil }
+            return CGRect(dictionaryRepresentation: bounds)
+        }
+        return displays.prefix(Int(count)).contains { display in
+            !desktops.contains { $0.contains(CGDisplayBounds(display)) }
+        }
     }
 
     /// A process ID or a bundle identifier alone does not prove which app is running.
