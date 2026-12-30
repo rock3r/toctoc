@@ -83,10 +83,12 @@ import Testing
         #expect(history.requests.first { $0.isTest }?.result == "Approved")
     }
 
-    @Test func clearKeepsWhatStillWaits() {
+    @Test func clearKeepsOnlyWhatIsInTheMenu() {
         let history = History(file: file)
         let old = history.add(.now - 100).id
         history.update(old) { $0.isOver = true }
+        let dismissed = history.add(.now - 5).id
+        history.update(dismissed) { $0.isDismissed = true }
         let waiting = history.add(.now).id
         history.clear()
         #expect(history.requests.map(\.id) == [waiting])

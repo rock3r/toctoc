@@ -148,9 +148,9 @@ final class History {
         return match.id
     }
 
-    /// Keeps the requests that still wait.
+    /// Keeps the requests that are still in the menu.
     func clear() {
-        requests.removeAll { $0.isOver }
+        requests = listed
         save()
     }
 

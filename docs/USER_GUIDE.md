@@ -127,7 +127,7 @@ Click the lion in the menu bar.
 
 The history shows the requests of the last 7 days. Click the title of a column to sort. Use the search field to find a tool, an app, a folder or a result.
 
-To remove all finished requests, click the trash button. The history is a file on your Mac, and TocToc does not send it anywhere.
+To clear the history, click the trash button. Only the requests that still wait in the menu stay. The history is a file on your Mac, and TocToc does not send it anywhere.
 
 | Result | Meaning |
 | --- | --- |

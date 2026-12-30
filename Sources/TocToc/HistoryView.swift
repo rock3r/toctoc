@@ -9,7 +9,6 @@ struct HistoryView: View {
     @State private var asksToClear = false
 
     private var rows: [Request] { history.requests.filter { $0.matches(search) }.sorted(using: order) }
-    private var finishedCount: Int { history.requests.count { $0.isOver } }
 
     var body: some View {
         Table(rows, sortOrder: $order) {
@@ -37,12 +36,14 @@ struct HistoryView: View {
         .toolbar {
             Button("Clear History…", systemImage: "trash") { asksToClear = true }
                 .help("Clear the history")
-                .disabled(finishedCount == 0)
+                .disabled(history.requests.count == history.listed.count)
         }
         .confirmationDialog("Clear the history?", isPresented: $asksToClear) {
             Button("Clear History", role: .destructive) { history.clear() }
         } message: {
-            Text("This removes all finished requests, not only the ones in the search. You cannot undo it.")
+            Text(
+                "This removes all requests, not only the ones in the search. Requests that wait in the menu stay. You cannot undo it."
+            )
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Text("TocToc keeps requests for 7 days, only on this Mac. The tool and the app are guesses.")

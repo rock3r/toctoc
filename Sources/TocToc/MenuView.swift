@@ -20,15 +20,11 @@ struct MenuView: View {
             }
             if !model.history.listed.isEmpty {
                 Divider()
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(model.history.listed) { request in
-                        WaitingRow(request: request) {
-                            model.open(request.id)
-                            dismiss()
-                        } hide: {
-                            model.dismiss(request.id)
-                        }
-                    }
+                if model.history.listed.count > 5 {
+                    // Without a limit, many requests at once push the buttons off the screen.
+                    ScrollView { requests }.frame(height: 220)
+                } else {
+                    requests
                 }
             }
             Divider()
@@ -44,6 +40,19 @@ struct MenuView: View {
         .padding(16)
         .frame(width: 360)
         .background(Color.panel)
+    }
+
+    private var requests: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(model.history.listed) { request in
+                WaitingRow(request: request) {
+                    model.open(request.id)
+                    dismiss()
+                } hide: {
+                    model.dismiss(request.id)
+                }
+            }
+        }
     }
 
     /// A menu bar app is not active, so its windows would open behind the others.
