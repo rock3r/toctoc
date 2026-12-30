@@ -128,13 +128,16 @@ final class AppModel {
                     return
                 }
                 let result = await revealer.reveal()
-                guard let phase = history.requests.first(where: { $0.id == id })?.phase else { return }
+                guard let current = history.requests.first(where: { $0.id == id }) else { return }
+                let phase = current.phase
                 let isRetry = phase == .blocked(.menuBarHidden) || phase == .blocked(.menuBarIconMissing)
                 guard phase == .opening || isRetry else { return }
                 let next = result == .opened ? Request.Phase.opened : .blocked(result)
                 if next != phase {
                     logger.notice("reveal: \(result.rawValue, privacy: .public)")
                     history.update(id) { $0.phase = next }
+                    // The menu closes after a click on Open, so only the alert can say what went wrong.
+                    if !isAutomatic, result != .opened, !current.isOver { show(id) }
                 }
                 if result == .opened, shown == id { hide(after: 4) }
                 // The icon can come back while the request waits, for example at the end of a video.
@@ -215,6 +218,8 @@ final class AppModel {
             let wasHidden = history.requests.contains { !$0.isTest && $0.date >= start }
             testMessage =
                 switch answer {
+                case .success where logProblem != nil:
+                    "You approved the request, but TocToc cannot read the 1Password log, so it cannot alert you."
                 case .success where !wasHidden:
                     "The test worked, but 1Password showed the dialog itself, so there was no alert."
                 case .success: "The test worked. You approved the request."

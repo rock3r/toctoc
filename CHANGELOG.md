@@ -10,6 +10,7 @@ The release workflow copies the section of a version to the update window and to
 - The number in the menu bar goes away when the time of the request is over. You can also remove it with **×**.
 - The history no longer marks the wrong request as expired.
 - The test tells you if the 1Password SSH agent is off, or if it is on and has no keys.
+- When you click **Open** in the menu and it fails, an alert now tells you why.
 - The buttons in the alert no longer look disabled.
 - TocToc always says that the app behind a request is a guess.
 
