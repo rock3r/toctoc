@@ -223,9 +223,7 @@ final class AppModel {
             // The log does not say which request is the test, so the test has its own line in the history.
             switch answer {
             case .success: history.addTest(start, .approved)
-            case .failure(.refused):
-                let lifetime = Double(OnePassword.promptLifetime.components.seconds)
-                history.addTest(start, -start.timeIntervalSinceNow < lifetime ? .refused : .expired)
+            case .failure(.refused): history.addTest(start, .failedTest(after: -start.timeIntervalSinceNow))
             case .failure: break
             }
         }

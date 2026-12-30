@@ -137,6 +137,7 @@ To remove all finished requests, click the trash button. The history is a file o
 | Not opened | TocToc could not open the dialog. The text tells you why. |
 | Unknown | The time is over, and TocToc does not know how the request ended. |
 | Approved, Refused | Only for a test request. The test has its own line, because the 1Password log does not say which request it caused. |
+| Refused or expired | Only for a test request that took 60 seconds or more. 1Password gives the same answer in both cases. |
 
 ### The lion
 

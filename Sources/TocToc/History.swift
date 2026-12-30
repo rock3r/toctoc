@@ -7,7 +7,13 @@ struct Request: Identifiable, Equatable, Codable {
         case waiting, opening, opened, expired
         case blocked(RevealResult)
         /// Only for a test. TocToc does not learn the answer to other requests.
-        case approved, refused
+        case approved, refused, refusedOrExpired
+
+        /// 1Password gives the same answer for a refusal and for an expired request.
+        /// Only a test that took less than the life of a request is surely a refusal.
+        static func failedTest(after duration: TimeInterval) -> Phase {
+            duration < Double(OnePassword.promptLifetime.components.seconds) ? .refused : .refusedOrExpired
+        }
     }
 
     var id = UUID()
@@ -49,6 +55,7 @@ struct Request: Identifiable, Equatable, Codable {
         switch phase {
         case .approved: "Approved"
         case .refused: "Refused"
+        case .refusedOrExpired: "Refused or expired"
         case .expired: "Expired"
         case .opened: "Dialog opened"
         case .blocked(let reason) where isOver:

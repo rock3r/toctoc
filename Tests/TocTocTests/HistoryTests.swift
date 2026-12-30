@@ -106,4 +106,9 @@ import Testing
         request.requester = requester(isAmbiguous: true)
         #expect(request.summary == "Possibly git from Terminal, in /tmp/site")
     }
+
+    @Test func aLateRefusalOfATestIsNotCalledExpired() {
+        #expect(Request.Phase.failedTest(after: 5) == .refused)
+        #expect(Request.Phase.failedTest(after: 60) == .refusedOrExpired)
+    }
 }

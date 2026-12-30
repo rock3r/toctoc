@@ -91,7 +91,7 @@ struct BannerView: View {
         switch request.phase {
         case .expired: "The request expired"
         case .opened: "Check the 1Password dialog"
-        case .approved, .refused: "The test request is answered"
+        case .approved, .refused, .refusedOrExpired: "The test request is answered"
         case .blocked(.menuBarHidden): "1Password is waiting for you"
         case .blocked: "TocToc could not open the dialog"
         default: "1Password is waiting for you"
@@ -128,7 +128,7 @@ struct BannerView: View {
             EmptyView()
         case .blocked:
             Button("Try again") { model.open(request.id) }.buttonStyle(AlertButtonStyle())
-        case .opened, .expired, .approved, .refused:
+        case .opened, .expired, .approved, .refused, .refusedOrExpired:
             EmptyView()
         }
     }
